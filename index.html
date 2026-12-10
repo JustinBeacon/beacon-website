@@ -10364,6 +10364,33 @@ html.lite #calc .calc-card-outer { background: rgba(251,253,255,.985) !important
 }
 </style>
 
+<style id="beacon-phone-panels">
+/* beacon-phone-panels: on phones every section panel is the same width (screen minus 16px each side) and sits dead centre. Before, panels were 325 to 362px wide with uneven side margins. */
+@media (max-width: 767px) {
+  .snap-section:not(#hero) > .wrap,
+  #location .location-wrap {
+    width: calc(100% - 32px) !important; max-width: none !important;
+    margin-left: auto !important; margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  #calc .calc-left-wrapper, #about .about-left-wrapper, #why .why-right-wrapper,
+  #packages .packages-left-wrapper, #how .beacon-roadmap-glass-shell, #contact .beacon-cta4 {
+    width: 100% !important; max-width: none !important;
+    margin-left: 0 !important; margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  /* the wrappers that only hold a panel carry no padding or margin of their own */
+  #calc > .wrap, #about > .wrap, #why > .wrap, #packages > .wrap, #how > .wrap, #contact > .wrap {
+    padding-left: 0 !important; padding-right: 0 !important;
+  }
+}
+</style>
+
+<style id="beacon-logo-strip-edges">
+/* beacon-logo-strip-edges: the hero logo marquee runs edge to edge with no fade on the left and right. */
+.lg.lg-strip { -webkit-mask-image: none !important; mask-image: none !important; }
+</style>
+
 <script id="beacon-nav-pill-js">
 (() => {
   const nav = document.getElementById('nav'), panel = document.getElementById('lk'), btn = document.getElementById('mb');
