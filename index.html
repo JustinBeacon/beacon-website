@@ -9797,6 +9797,31 @@ html.nav-menu-open { scrollbar-gutter: stable; }
 }
 </style>
 
+
+<script id="beacon-team-carousel-js">
+/* Dots for the phone/tall team carousel. Visible only under 1021px (CSS); on desktop the accordion is used and the dots stay hidden. */
+(function () {
+  var tm = document.getElementById('tm'); if (!tm) return;
+  var cards = Array.prototype.slice.call(tm.querySelectorAll('.ta-card'));
+  var dots = document.createElement('div'); dots.className = 'ta-dots'; dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'Team member');
+  var btns = cards.map(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button';
+    var n = c.querySelector('.ta-name'); b.setAttribute('aria-label', 'Show ' + (n ? n.textContent.trim() : 'member ' + (i + 1)));
+    b.addEventListener('click', function () { c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }); });
+    dots.appendChild(b); return b;
+  });
+  tm.parentNode.insertBefore(dots, tm.nextSibling);
+  var raf = 0;
+  function update() {
+    raf = 0; var l = tm.getBoundingClientRect().left, best = 0, bd = 1e9;
+    cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - l - parseFloat(getComputedStyle(tm).paddingLeft || 0)); if (d < bd) { bd = d; best = i; } });
+    btns.forEach(function (b, i) { if (i === best) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  tm.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+})();
+</script>
 <script id="beacon-site-polish-js">
 (() => {
   // Team cards: reachable and operable from the keyboard (they were click/hover-only divs)
@@ -10160,6 +10185,64 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
 
 /* beacon-logo: the new logo is taller than the old one, so the footer copy gets more room and the text under the wordmark stays legible */
 .sf-brand img { height: 64px; width: auto; margin-bottom: 14px; }
+
+/* beacon-breathing: one spacing rhythm for every glass panel. Even padding, a clear step from heading to intro to content, and easier line height. Vertical values follow viewport height so short laptops keep everything on screen. */
+#calc .calc-left-wrapper, #about .about-left-wrapper, #why .why-right-wrapper, #services .wrap, #packages .packages-left-wrapper,
+#team .wrap, #gallery .wrap, #location .location-wrap, .beacon-roadmap .beacon-roadmap-glass-shell {
+  padding: clamp(26px, 4.4vh, 44px) clamp(28px, 3.4vw, 52px) !important;
+}
+#calc .wh .eb, #about .eb, #why .eb, #services .eb, #packages .eb, #how .eb, #team .eb, #gallery .eb, #location .eb { margin-bottom: clamp(12px, 1.8vh, 18px); }
+#calc .wh h2, #about h2, #why h2, #services h2, #packages h2, #how h2, #team h2, #gallery h2, #location h2 { line-height: 1.16; }
+#calc .lead, #about .lead, #why .lead, #services .lead, #packages .lead, #how .lead, #team .lead, #location .lead { margin-top: clamp(10px, 1.6vh, 16px) !important; line-height: 1.7 !important; }
+#calc .wh, #why .wh, #services .wh, #packages .wh, #how .wh, #team .wh, #gallery .wh, #location .wh { margin-bottom: clamp(18px, 3vh, 30px); }
+#team .team-accordion { margin-top: clamp(8px, 1.6vh, 18px); }
+#why .wl-row { padding-block: clamp(10px, 1.5vh, 15px); }
+#why .wl-txt span, #why .wl-txt p { line-height: 1.55; }
+.ta-desc, #team .ta-desc { line-height: 1.7; }
+.rc q { line-height: 1.6; }
+.chat-msg { line-height: 1.55; }
+
+/* beacon-breathing-calc: more room inside the calculator card and its result boxes */
+#calc .calc-card-outer { padding: clamp(18px, 3vh, 28px) clamp(24px, 2.4vw, 36px) !important; }
+#calc .calc-display-panel { padding: clamp(20px, 3vh, 30px) clamp(22px, 2vw, 30px) !important; gap: clamp(10px, 1.6vh, 16px) !important; }
+#calc .calc-bars-wrapper { padding: clamp(10px, 1.6vh, 15px) 20px !important; }
+#calc .calc-savings-box { padding: clamp(14px, 2.2vh, 22px) 22px !important; }
+
+/* beacon-team-carousel: phones and tall screens. Every person gets a full portrait card in a swipe row (the 64px strips cropped faces to the eyes). Desktop keeps the accordion. */
+#team .wrap { --tpad: clamp(28px, 3.4vw, 52px); }
+#team .ta-dots { display: none; }
+@media (max-width: 1020px) {
+  #team .team-accordion {
+    flex-direction: row !important; align-items: stretch; gap: 14px !important;
+    height: auto !important; min-height: 0 !important; max-width: none !important; width: auto !important;
+    margin: clamp(14px, 2vh, 22px) calc(-1 * var(--tpad)) 0 !important;
+    padding: 4px var(--tpad) 10px !important;
+    overflow-x: auto; overflow-y: hidden; contain: none !important;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--tpad);
+    overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  #team .team-accordion::-webkit-scrollbar { display: none; }
+  #team .ta-card, #team .ta-card.active {
+    flex: 0 0 clamp(250px, 78vw, 340px) !important; flex-direction: column !important;
+    scroll-snap-align: start; cursor: default; height: auto; border-radius: 22px; background: #fffaf5;
+    box-shadow: 0 14px 34px rgba(0, 74, 173, .10);
+  }
+  #team .ta-card .ta-img-col, #team .ta-card.active .ta-img-col { width: 100% !important; height: clamp(270px, 62vw, 340px); flex: none; }
+  #team .ta-card .ta-img-col img, #team .ta-card.active .ta-img-col img { filter: none !important; object-position: center 16%; }
+  #team .ta-overlay { display: none !important; }
+  #team .ta-card .ta-text-col, #team .ta-card.active .ta-text-col {
+    opacity: 1 !important; transform: none !important; transition: none;
+    min-width: 0 !important; width: 100% !important; max-width: none !important; flex: 1 1 auto;
+    padding: 18px 20px 22px !important; justify-content: flex-start;
+  }
+  #team .ta-name { font-size: 1.3rem; margin-bottom: 8px; }
+  #team .ta-desc { font-size: .88rem; line-height: 1.65; }
+  #team .ta-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  #team .ta-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(0, 74, 173, .22); cursor: pointer; transition: width .25s ease, background .25s ease; }
+  #team .ta-dots button[aria-current="true"] { width: 22px; background: #F5811E; }
+  #team .ta-dots button:focus-visible { outline: 3px solid #004aad; outline-offset: 3px; }
+}
+@media (max-width: 1020px) and (prefers-reduced-motion: no-preference) { #team .team-accordion { scroll-behavior: smooth; } }
 </style>
 
 <script id="beacon-nav-pill-js">
