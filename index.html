@@ -10061,7 +10061,7 @@ svg.ico.ico-fill { fill: currentColor; stroke: none; }
 /* beacon-lite: light render path. Glass panels lose the backdrop blur (the costly part on integrated graphics) and gain a little more body instead. */
 html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.lite #calc .calc-left-wrapper, html.lite #about .about-left-wrapper, html.lite #why .why-right-wrapper, html.lite #services .wrap, html.lite #packages .packages-left-wrapper, html.lite #team .wrap, html.lite #gallery .wrap, html.lite #location .location-wrap, html.lite .beacon-roadmap-glass-shell, html.lite #beacon-roadmap-glass-shell, html.lite #contact .beacon-cta4 { background: linear-gradient(135deg, rgba(247,251,255,.93), rgba(240,247,255,.88)) !important; }
-html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important; }
+html.lite #calc .calc-card-outer { background: rgba(251,253,255,.985) !important; }
 
 /* beacon-hero-solid: Kinga is fully opaque. The old mask faded her torso to transparent over the last 15%, so the city showed through her arms and jacket. */
 #hero .hero-image-col img { -webkit-mask-image: none !important; mask-image: none !important; opacity: 1; }
@@ -10161,7 +10161,7 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
   background: linear-gradient(135deg, rgba(248, 251, 255, .96), rgba(241, 247, 255, .93)) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
-#calc .calc-card-outer { background: rgba(250, 252, 255, .97) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#calc .calc-card-outer { background: rgba(251, 253, 255, .985) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* beacon-calc-phone: on phones the panel, card, result panel and bar box each added their own side padding and squeezed the content to about half the screen (labels broke into three lines, the button wrapped). Flatten the nesting so the controls and results get the width. */
 @media (max-width: 760px) {
@@ -10348,6 +10348,22 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
   });
 })();
 </script>
+<style id="beacon-uniform-boxes">
+/* beacon-uniform-boxes: every panel and every box on the page uses the same, nearly solid surface (98.5% opaque, no blur) so text always sits on a clean background. Panels and the boxes inside them share one value on purpose. */
+#calc .calc-left-wrapper, #about .about-left-wrapper, #why .why-right-wrapper, #services .wrap, #packages .packages-left-wrapper,
+#team .wrap, #gallery .wrap, #location .location-wrap, .beacon-roadmap-glass-shell, #beacon-roadmap-glass-shell, #contact .beacon-cta4 {
+  background: linear-gradient(135deg, rgba(249, 251, 255, .985), rgba(243, 248, 255, .985)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.hero-ceo-tag, #hero-pill-anim.hero-pill, .lg.lg-strip, .eb, .eb.beacon-roadmap-kicker,
+#calcCountry, #calcProfitInput, .calc-card-outer, .calc-display-panel, .calc-bars-wrapper, .calc-savings-box,
+.train-step-content, .rc, .rcta, .location-map-shell, #faq-chat.loc-chat, .chat-head, .chat-input, .chat-pill,
+.beacon-cta4-service, .beacon-cta4-float {
+  background-color: rgba(251, 253, 255, .985) !important; background-image: none !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+</style>
+
 <script id="beacon-nav-pill-js">
 (() => {
   const nav = document.getElementById('nav'), panel = document.getElementById('lk'), btn = document.getElementById('mb');
