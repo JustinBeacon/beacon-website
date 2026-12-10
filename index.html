@@ -105,6 +105,10 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 <script>if (window.THREE) document.documentElement.dataset.bg3d = "1";</script>
+<script id="beacon-lite-flag">
+/* ?lite=1 forces the light render path (no glass blur, cheaper 3D); ?lite=0 forces it off; otherwise a frame-time check decides (see beacon-lite-auto). */
+(function () { try { var m = /[?&]lite=(\d)/.exec(location.search); if (m) { window.__beaconLiteForced = m[1]; if (m[1] === '1') document.documentElement.classList.add('lite'); } } catch (e) {} })();
+</script>
 <script>/* landmark artwork is only shown when the 3D scene is off, so only then is it downloaded */
 document.addEventListener("DOMContentLoaded",()=>{if(!document.documentElement.dataset.bg3d)document.querySelectorAll("img.landmark-art[data-src]").forEach(i=>{i.src=i.dataset.src;});});</script>
 
@@ -378,8 +382,8 @@ select:focus { outline: none; border-color: var(--orange); }
   background: rgba(255, 255, 255, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 24px 70px rgba(0, 74, 173, 0.12), inset 0 1px 0 rgba(255,255,255,0.72);
-  -webkit-backdrop-filter: blur(28px) saturate(155%);
-  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
 }
 #calc .calc-display-panel {
   background: rgba(246, 248, 252, 0.42);
@@ -2149,7 +2153,7 @@ select:focus { outline: none; border-color: var(--orange); }
   overflow:hidden; border:1px solid rgba(255,255,255,.86); border-radius:32px;
   background:linear-gradient(135deg,rgba(255,255,255,.80),rgba(240,246,255,.58) 54%,rgba(255,244,236,.72));
   box-shadow:0 28px 80px rgba(21,71,143,.10), inset 0 1px 0 rgba(255,255,255,.95);
-  -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
 }
 #contact .beacon-cta4-glow { position:absolute; z-index:-1; width:360px; height:360px; border-radius:50%; filter:blur(54px); opacity:.23; pointer-events:none; }
 #contact .beacon-cta4-glow-left { left:-150px; top:-180px; background:#ff9c5b; }
@@ -8560,6 +8564,27 @@ body { height: auto; min-height: 100%; }
 html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !important; }
 @media print { #bg3d { display: none; } }
 </style>
+
+<script id="beacon-lite-auto">
+/* Frame-time check: two seconds after load, sample real frame pacing. If the page can't hold about 40 fps, switch to the light render path. Skipped when ?lite=0/1 is in the URL. */
+(function () {
+  if (window.__beaconLiteForced) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  addEventListener('load', function () {
+    setTimeout(function () {
+      var d = [], last = performance.now(), n = 0;
+      (function f(t) {
+        d.push(t - last); last = t;
+        if (++n < 90) return requestAnimationFrame(f);
+        d.shift(); d.sort(function (a, b) { return a - b; });
+        var p75 = d[Math.floor(d.length * .75)];
+        window.__beaconFrameP75 = p75;
+        if (p75 > 25) document.documentElement.classList.add('lite');
+      })(last);
+    }, 2500);
+  });
+})();
+</script>
 <script id="beacon-bg3d-js">
 (() => {
   if (!window.THREE || !document.documentElement.dataset.bg3d) return;
@@ -9022,11 +9047,15 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
   }
 
   let life = null;   // cars, birds and the spire glint, set up once the model loads
-  let raf = 0, last = 0;
+  let raf = 0, last = 0, lastDraw = 0, liteApplied = false;
+  // dynamic resolution: if frames run long while the camera is moving, render fewer pixels; climb back once it is comfortably fast again
+  const baseRatio = Math.min(devicePixelRatio || 1, 1.25);
+  let ratio = baseRatio, ft = 16.7, slowN = 0, fastN = 0, prevMoving = false;
+  const applyRatio = () => { renderer.setPixelRatio(ratio); renderer.setSize(vw, vh, false); };
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   function tick(now) {
     raf = 0;
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const raw = now - last, dt = Math.min(.05, raw / 1000); last = now;
     if (!ready) { raf = -1; setTimeout(() => { raf = requestAnimationFrame(tick); }, 100); return; }   // nothing to draw yet
     if (window.__beaconHold3D && now < window.__beaconHold3D) { raf = -1; setTimeout(() => { raf = requestAnimationFrame(tick); }, 80); return; }   // a UI animation is running: keep the last frame
     if (!readyAt) readyAt = now;
@@ -9047,12 +9076,20 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
     if (life) life(dt, tt);
     const pu = reduce ? .5 : .5 + .5 * Math.sin(tt * 2.2);
     beacon.material.opacity = .45 + .5 * pu; beacon.scale.set(5 + 6 * pu, 5 + 6 * pu, 1);
-    renderer.render(scene, camera);
+    if (!liteApplied && document.documentElement.classList.contains('lite')) { liteApplied = true; ratio = Math.min(ratio, 1); applyRatio(); }   // lite: native resolution, no retina oversampling
+    if (!reduce && prevMoving && moving && raw < 120) {
+      ft += (raw - ft) * .12;
+      if (ft > 25) { slowN++; fastN = 0; } else if (ft < 19) { fastN++; slowN = 0; } else { slowN = fastN = 0; }
+      if (slowN > 25 && ratio > .7) { ratio = Math.max(.7, ratio - .2); applyRatio(); slowN = 0; ft = 16.7; }
+      else if (fastN > 240 && ratio < baseRatio) { ratio = Math.min(baseRatio, ratio + .1); applyRatio(); fastN = 0; }
+    }
+    prevMoving = moving;
+    renderer.render(scene, camera); lastDraw = now;
     const fade = reduce ? 1 : Math.min(1, (now - readyAt) / 1400);   // fade the scene in once it is ready
     if (fade < 1) moving = true;
     canvas.style.opacity = (cur.o * fade * fade * (3 - 2 * fade)).toFixed(3);
     if (moving) raf = requestAnimationFrame(tick);
-    else if (!reduce) { raf = -1; setTimeout(() => { raf = requestAnimationFrame(tick); }, 33); }
+    else if (!reduce) { raf = -1; setTimeout(() => { raf = requestAnimationFrame(tick); }, document.documentElement.classList.contains('lite') ? 90 : 33); }
   }
 
   addEventListener('scroll', kick, { passive: true });
@@ -9080,8 +9117,8 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
   border-radius: 28px;
   background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,255,255,.54));
   box-shadow: 0 22px 64px rgba(0,55,125,.11), inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(118%);
+  backdrop-filter: blur(12px) saturate(118%);
 }
 
 /* The calculator panel contains both the heading and the full calculator. */
@@ -9384,8 +9421,8 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
   border-radius: 28px !important;
   background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,255,255,.54)) !important;
   box-shadow: 0 22px 64px rgba(0,55,125,.11), inset 0 1px 0 rgba(255,255,255,.9) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(145%) !important;
-  backdrop-filter: blur(22px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(118%) !important;
+  backdrop-filter: blur(12px) saturate(118%) !important;
 }
 .beacon-roadmap .beacon-roadmap-heading { margin-bottom: 14px !important; }
 .beacon-roadmap .beacon-roadmap-heading h2 {
@@ -10111,6 +10148,11 @@ svg.ico.ico-fill { fill: currentColor; stroke: none; }
 #team .ta-overlay { padding: 30px 10px 14px; }
 #team .ta-overlay b { font-size: .72rem; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 #team .ta-overlay span { font-size: .62rem; line-height: 1.25; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* beacon-lite: light render path. Glass panels lose the backdrop blur (the costly part on integrated graphics) and gain a little more body instead. */
+html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lite #calc .calc-left-wrapper, html.lite #about .about-left-wrapper, html.lite #why .why-right-wrapper, html.lite #services .wrap, html.lite #packages .packages-left-wrapper, html.lite #team .wrap, html.lite #gallery .wrap, html.lite #location .location-wrap, html.lite .beacon-roadmap-glass-shell, html.lite #beacon-roadmap-glass-shell, html.lite #contact .beacon-cta4 { background: linear-gradient(135deg, rgba(247,251,255,.93), rgba(240,247,255,.88)) !important; }
+html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important; }
 </style>
 
 <script id="beacon-nav-pill-js">
