@@ -10085,6 +10085,20 @@ html.nav-menu-open .slide-nav, html.nav-menu-open .wa-float { opacity: 0 !import
 #services .service-card:nth-child(6) .service-card-front, #services .service-card:nth-child(6) .service-card-front::before { background-position: center 10% !important; }
 #services .service-card:nth-child(7) .service-card-front, #services .service-card:nth-child(7) .service-card-front::before { background-position: center 5% !important; }
 #services .service-card:nth-child(8) .service-card-front, #services .service-card:nth-child(8) .service-card-front::before { background-position: center 38% !important; }
+
+/* beacon-hero-mobile-layout --- Mobile hero layout: CEO photo large on the lower left, "Book CEO Consultation" bottom right just above the logo strip --- */
+@media (max-width: 767px) {
+  #hero .hero-content { position: static !important; isolation: auto !important; z-index: auto !important; }                 /* so the button positions against the hero, not its text block */
+  #hero > .wrap { position: relative !important; }
+  #hero .hero-image-col { justify-content: flex-start !important; margin: 0 !important; }
+  #hero .hero-image-col img {
+    height: 100% !important; max-height: none !important; width: auto !important; max-width: none !important;
+    margin: 0 0 0 -7vw !important; object-position: left bottom;
+  }
+  #hero .hero-actions { position: absolute !important; right: 14px; bottom: 26px; margin: 0 !important; z-index: 6;   /* clears the round WhatsApp button that sits over the strip's right end */ justify-content: flex-end; }
+  #hero .hero-actions .btn { min-height: 46px; padding: 11px 18px; font-size: .86rem; }
+  #hero .hero-ceo-tag { left: auto !important; right: 14px; bottom: 86px !important; }
+}
 </style>
 
 <script id="beacon-nav-pill-js">
