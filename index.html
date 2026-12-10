@@ -8596,7 +8596,7 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
   // az = orbit angle (deg), el = height angle (deg), d = distance, y = look-at height (0 base .. 1 spire),
   // x = tower position on screen (-1 left .. 1 right), o = opacity
   const SHOTS = [
-    { id: 'hero',      az:  20, el:  4, d: 230, y: .42, x:  .00, o: .75 },
+    { id: 'hero',      az:  20, el:  4, d: 215, y: .42, x: -.09, o: .75 },
     { id: 'calc',      az:  70, el:  8, d: 150, y: .45, x:  .26, o: .95 },
     { id: 'about',     az: 150, el: 14, d: 120, y: .55, x:  .27, o: .95 },
     { id: 'why',       az: 215, el:  3, d: 105, y: .60, x: -.27, o: .95 },
@@ -10243,6 +10243,27 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
   #team .ta-dots button:focus-visible { outline: 3px solid #004aad; outline-offset: 3px; }
 }
 @media (max-width: 1020px) and (prefers-reduced-motion: no-preference) { #team .team-accordion { scroll-behavior: smooth; } }
+
+/* beacon-hero-wide-gradient: the first camera angle sits the city closer to Kinga, so the white wash behind the copy can run further across and the heading and lead read clearly. */
+@media (min-width: 1024px) {
+  #hero::before {
+    background: linear-gradient(to left,
+      rgba(246, 248, 252, .95) 0%, rgba(246, 248, 252, .92) 38%,
+      rgba(246, 248, 252, .78) 50%, rgba(246, 248, 252, .48) 59%,
+      rgba(246, 248, 252, .2) 67%, rgba(246, 248, 252, 0) 76%);
+  }
+}
+
+/* beacon-footer-solid: the footer is a solid white band from edge to edge. The glass version let the 3D city show through and the blue text lost contrast. */
+.site-footer { padding: 0 !important; background: #fff; }
+.site-footer .sf-inner {
+  background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 0 !important; border-top: 1px solid rgba(0, 74, 173, .10) !important; border-radius: 0 !important;
+  box-shadow: 0 -10px 40px rgba(0, 55, 125, .08) !important; color: #123a74;
+}
+.site-footer .sf-card { background: #f5f8fd; border-color: rgba(0, 74, 173, .12); }
+.site-footer .sf-card small, .site-footer .sf-brand p { color: #355b92; }
+@media (max-width: 760px) { .site-footer .sf-inner { border-radius: 0 !important; } }
 </style>
 
 <script id="beacon-nav-pill-js">
