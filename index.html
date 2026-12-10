@@ -3118,9 +3118,6 @@ select:focus { outline: none; border-color: var(--orange); }
     </div>
 
     <div class="hero-content">
-      <div class="hero-pill" id="hero-pill-anim">
-        <span></span> UAE Company Formation
-      </div>
       <h1 id="hero-heading">
         Set Up Your Business in Dubai.<br>
         Get <span class="word-roller-wrap"><span class="word-roller-track">
@@ -3793,8 +3790,7 @@ lk.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 
 // 0. Hero Sequence
 const heroTl = gsap.timeline({ defaults: { duration: 0.55, ease: "power3.out" } });
-heroTl.fromTo("#hero-pill-anim", { y: 14, opacity: 0 }, { y: 0, opacity: 1 })
-      .fromTo("#hero-heading",   { y: 22, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
+heroTl.fromTo("#hero-heading", { y: 22, opacity: 0 }, { y: 0, opacity: 1 })
       .fromTo("#hero-lead",      { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
       .fromTo("#hero-actions",   { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
       .fromTo("#kinga-hero-img", { y: 36, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.8 }, "-=0.7");
