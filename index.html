@@ -429,35 +429,18 @@ select:focus { outline: none; border-color: var(--orange); }
   max-height: 82vh;
   transform-origin: bottom right;
 }
-/* CEO portrait card: a clean framed portrait. An orange outline frame sits offset behind the photo, a soft shadow lifts it, and a chip marks the year BEACON was established. */
-.abp { position: relative; margin: 0; border-radius: 24px; aspect-ratio: 4/5; width: 100%; max-height: 52vh; }
-.abp::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--orange); border-radius: 24px; transform: translate(12px, 12px); pointer-events: none; }
+/* CEO portrait: an editorial photograph with a quiet caption underneath. No frame, no chip, no overlay on her face. */
+.abp { position: relative; margin: 0; width: 100%; display: flex; flex-direction: column; gap: 16px; }
 .portrait-card {
-  position: relative; isolation: isolate; width: 100%; height: 100%; border-radius: 24px; overflow: hidden;
-  background: linear-gradient(160deg, #0b2f78 0%, #004aad 52%, #071f4f 100%);
-  box-shadow: 0 22px 50px rgba(0, 74, 173, .26);
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 4 / 5; max-height: 46vh; border-radius: 20px; overflow: hidden;
+  background: #0b2f78;
+  box-shadow: 0 1px 2px rgba(0, 28, 80, .10), 0 18px 40px -14px rgba(0, 28, 80, .38);
 }
-.portrait-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: 0; }
-.portrait-chip {
-  position: absolute; top: 14px; right: 14px; z-index: 5; padding: 7px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, .95); color: var(--blue); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  box-shadow: 0 6px 16px rgba(0, 28, 80, .18);
-}
-.portrait-chip::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--orange); vertical-align: 1px; }
-@media (max-width: 1023px) { .abp { margin-bottom: 16px; } }
-
-/* Dark gradient + name over the lower part of the photo */
-.portrait-fade {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 52%; z-index: 4; pointer-events: none;
-  background: linear-gradient(to top, rgba(2, 14, 40, .92) 0%, rgba(2, 14, 40, .6) 42%, rgba(2, 14, 40, 0) 100%);
-}
-.abp figcaption {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding: 0 22px 20px;
-  display: flex; flex-direction: column; gap: 3px; background: none; border: 0;
-}
-.abp figcaption::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--orange); margin-bottom: 8px; }
-.abp figcaption b { color: #fff; font-size: 1.28rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.abp figcaption span { color: var(--orange); font-weight: 600; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.portrait-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+.abp figcaption { display: flex; flex-direction: column; gap: 2px; padding: 0 2px; background: none; border: 0; }
+.abp figcaption b { color: var(--blue); font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.abp figcaption span { color: #5d6f8e; font-weight: 500; font-size: .84rem; letter-spacing: 0; line-height: 1.3; }
+@media (max-width: 1023px) { .abp { margin-bottom: 8px; } .portrait-card { max-height: 56vh; } }
 
 /* 3. Why UAE Section */
 #why .wrap { display: flex; justify-content: flex-end; }
@@ -3260,14 +3243,12 @@ select:focus { outline: none; border-color: var(--orange); }
     <div class="about-left-wrapper">
       <figure class="abp">
         <div class="portrait-card">
-          <img src="assets/team/kinga.webp" alt="Kinga Szabo, Founder and CEO of BEACON" width="860" height="1075" loading="lazy" decoding="async" onerror="this.src='assets/kingahero.webp'">
-          <span class="portrait-chip">Since 2014</span>
-          <div class="portrait-fade" aria-hidden="true"></div>
-          <figcaption>
-            <b>Kinga Szabo</b>
-            <span>Founder &amp; CEO</span>
-          </figcaption>
+          <img src="assets/team/kinga.webp" alt="Kinga Szabo, Founder and CEO of BEACON" width="1122" height="1402" loading="lazy" decoding="async" onerror="this.src='assets/kingahero.webp'">
         </div>
+        <figcaption>
+          <b>Kinga Szabo</b>
+          <span>Founder &amp; CEO</span>
+        </figcaption>
       </figure>
       <div class="stagger-abt">
         <p class="eb">Who We Are</p>
@@ -3339,95 +3320,51 @@ select:focus { outline: none; border-color: var(--orange); }
       <h2>End-to-End Corporate Solutions Built for Global Entrepreneurs</h2>
       <p class="lead">From entity formation to banking, compliance, and strategic advisory—we handle the entire lifecycle of your UAE corporate presence.</p>
     </div>
-    <div class="svc-grid" id="sv">
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg></span>
-        <div class="svc-body">
+    <div class="svc-stage" id="sv">
+      <article class="svc-lead">
+        <div class="svc-lead-copy">
           <h3>Company Registration</h3>
           <p>Full legal establishment across major UAE Free Zones and Dubai Mainland authorities, with guidance on choosing a structure and licence aligned with your business activities.</p>
         </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Company%20Registration." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Company Registration on WhatsApp</span>
-        </a>
+        <a class="svc-cta" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Company%20Registration." target="_blank" rel="noopener">Start on WhatsApp <span aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span></a>
       </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.6 1.7-2.4 3-2.4s2.5.8 3 2.4M14 10h4M14 14h4"/></svg></span>
-        <div class="svc-body">
+      <ul class="svc-list">
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Visa%20Processing." target="_blank" rel="noopener" aria-label="Visa Processing: ask BEACON on WhatsApp">
           <h3>Visa Processing</h3>
           <p>Residency visas, Golden Visa applications where eligible, medical tests and Emirates ID.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Visa%20Processing." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Visa Processing on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Corporate%20Banking." target="_blank" rel="noopener" aria-label="Corporate Banking: ask BEACON on WhatsApp">
           <h3>Corporate Banking</h3>
           <p>Document and compliance support for bank account applications. Approval is up to each bank.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Corporate%20Banking." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Corporate Banking on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Accounting%20%26%20Tax." target="_blank" rel="noopener" aria-label="Accounting &amp; Tax: ask BEACON on WhatsApp">
           <h3>Accounting &amp; Tax</h3>
           <p>Bookkeeping, VAT, corporate tax registration, reporting and annual compliance.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Accounting%20%26%20Tax." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Accounting &amp; Tax on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Intellectual%20Property." target="_blank" rel="noopener" aria-label="Intellectual Property: ask BEACON on WhatsApp">
           <h3>Intellectual Property</h3>
           <p>Trademark registration, IP filings and brand protection for the UAE and GCC.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Intellectual%20Property." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Intellectual Property on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Personal%20Documentation." target="_blank" rel="noopener" aria-label="Personal Documentation: ask BEACON on WhatsApp">
           <h3>Personal Documentation</h3>
           <p>Document attestation and certified-document support for UAE paperwork.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Personal%20Documentation." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Personal Documentation on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path d="M8.5 12.5l2-2 1.5 1.5 2-2.5"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Market%20Research." target="_blank" rel="noopener" aria-label="Market Research: ask BEACON on WhatsApp">
           <h3>Market Research</h3>
           <p>Competitor analysis, market insights and practical market-entry recommendations.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Market%20Research." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Market Research on WhatsApp</span>
-        </a>
-      </article>
-      <article class="svc-card">
-        <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h16"/><path d="M6 17v-5M11 17V8M16 17v-3"/><path d="M5 8l5-4 4 3 5-4"/></svg></span>
-        <div class="svc-body">
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+        <li class="svc-row"><a href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Feasibility%20Studies." target="_blank" rel="noopener" aria-label="Feasibility Studies: ask BEACON on WhatsApp">
           <h3>Feasibility Studies</h3>
           <p>Financial projections, cost and capital analysis, and commercial forecasting.</p>
-        </div>
-        <a class="svc-link" href="https://wa.me/971547775023?text=Hi%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20Feasibility%20Studies." target="_blank" rel="noopener">
-          <span class="svc-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
-          <span class="visually-hidden">Ask about Feasibility Studies on WhatsApp</span>
-        </a>
-      </article>
+          <span class="svc-go" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11l6-6M6 5h5v5"/></svg></span>
+        </a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -3950,10 +3887,15 @@ servTl.fromTo("#services .wh > *",
   { y: 20, opacity: 0 },
   { y: 0, opacity: 1, duration: 0.55, stagger: 0.09, ease: "power3.out" }
 )
-.fromTo(".svc-card",
-  { y: 26, opacity: 0, scale: 0.96 },
-  { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.05, ease: "power3.out" },
+.fromTo("#services .svc-lead",
+  { y: 22, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" },
   "-=0.25"
+)
+.fromTo("#services .svc-row",
+  { y: 14, opacity: 0 },
+  { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: "expo.out" },
+  "-=0.45"
 );
 
 // 5. Packages Section
@@ -10226,54 +10168,83 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
 </style>
 
 <style id="beacon-services-grid">
-/* beacon-services-grid: Our Services as eight even cards. Icon, title and description are plain text in the page (always visible, readable by search and AI crawlers). Each card opens a WhatsApp message about that service. No photos, no flip, no orange hover. */
-#sv.svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vh, 16px); width: 100%; margin-top: clamp(8px, 1.6vh, 20px); }
-.svc-card {
-  position: relative; display: flex; flex-direction: column; gap: clamp(8px, 1.2vh, 12px);
-  padding: clamp(14px, 2.2vh, 22px) clamp(15px, 1.3vw, 22px);
-  background: rgba(255, 255, 255, .97); border: 1px solid rgba(0, 74, 173, .11); border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(0, 55, 125, .06); text-align: left;
-  transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+/* beacon-services-grid: Services as one featured panel (Company Registration) beside a ruled index of the other seven. Whole rows are links. No cards of equal size, no icons in boxes. */
+#services .svc-stage {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 2.4vw, 34px); align-items: stretch;
+  margin-top: clamp(18px, 2.6vh, 30px); text-align: left;
 }
-.svc-ico { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(0, 74, 173, .08); color: var(--blue); transition: background-color .25s ease, color .25s ease; }
-.svc-ico svg { width: 22px; height: 22px; }
-.svc-body { min-width: 0; }
-.svc-card h3 { margin: 0 0 6px; font-size: 1.02rem; line-height: 1.25; font-weight: 700; color: var(--blue); }
-.svc-card p { margin: 0; font-size: .84rem; line-height: 1.55; color: rgba(0, 46, 112, .88); }
-.svc-link { position: static; display: block; }
-.svc-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.svc-link:focus-visible { outline: none; }
-.svc-link:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 2px; }
-.svc-arrow { position: absolute; top: clamp(14px, 2.2vh, 22px); right: clamp(15px, 1.3vw, 22px); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0, 74, 173, .16); color: var(--blue); transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
-.svc-arrow svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#services .svc-lead {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  padding: clamp(26px, 2.6vw, 38px); border-radius: 22px; color: #fff;
+  background: linear-gradient(158deg, #0a3b8f 0%, #004aad 52%, #062a68 100%);
+  box-shadow: 0 1px 2px rgba(0, 28, 80, .12), 0 22px 44px -18px rgba(0, 40, 110, .5);
+}
+#services .svc-lead::after {
+  content: ""; position: absolute; z-index: -1; right: -34px; bottom: -30px; width: 250px; height: 250px; opacity: .09; pointer-events: none;
+  background: url("assets/beaconlogo-white-480.png") center / contain no-repeat;
+}
+#services .svc-lead h3 { margin: 0 0 14px; font-size: clamp(1.6rem, 2.3vw, 2.2rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.025em; color: #fff; text-wrap: balance; }
+#services .svc-lead p { margin: 0; max-width: 40ch; font-size: .96rem; line-height: 1.62; color: rgba(255, 255, 255, .84); }
+#services .svc-cta {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px 12px 20px; border-radius: 999px;
+  background: #fff; color: var(--blue); font-weight: 700; font-size: .9rem; text-decoration: none;
+  transition: transform 160ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+#services .svc-cta span { display: inline-grid; place-items: center; width: 22px; height: 22px; }
+#services .svc-cta svg, #services .svc-go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#services .svc-cta:active { transform: scale(.97); }
+#services .svc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; }
+#services .svc-row { border-bottom: 1px solid rgba(0, 74, 173, .13); }
+#services .svc-row:first-child { border-top: 1px solid rgba(0, 74, 173, .13); }
+#services .svc-row a {
+  display: grid; grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) 30px; column-gap: clamp(14px, 2vw, 28px); align-items: center;
+  padding: clamp(9px, 1.35vh, 13px) 14px; border-radius: 12px; text-decoration: none; color: inherit;
+  transition: background-color 180ms var(--ease-out), transform 160ms var(--ease-out);
+}
+#services .svc-row h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; color: var(--blue); }
+#services .svc-row p { margin: 0; font-size: .84rem; line-height: 1.5; color: rgba(0, 46, 112, .86); }
+#services .svc-go {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--blue);
+  border: 1px solid rgba(0, 74, 173, .26);
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 220ms var(--ease-out);
+}
+#services .svc-row a:active { transform: scale(.992); }
+#services .svc-row a:focus-visible, #services .svc-cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#services .svc-cta:focus-visible { outline-color: #fff; }
 @media (hover: hover) and (pointer: fine) {
-  .svc-card:hover { transform: translateY(-3px); background: #f1f6ff; border-color: rgba(0, 74, 173, .28); box-shadow: 0 16px 34px rgba(0, 55, 125, .12); }
-  .svc-card:hover .svc-ico { background: var(--blue); color: #fff; }
-  .svc-card:hover .svc-arrow { background: var(--blue); border-color: var(--blue); color: #fff; }
+  #services .svc-row a:hover { background: rgba(0, 74, 173, .055); }
+  #services .svc-row a:hover .svc-go { background: var(--blue); color: #fff; transform: translateX(3px); }
+  #services .svc-cta:hover { box-shadow: 0 8px 22px rgba(0, 20, 70, .3); }
 }
-@media (max-width: 1100px) { #sv.svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.svc-link .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-@media (max-width: 640px) {
-  #sv.svc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  /* icon and title share a row; the description runs the full card width underneath */
-  .svc-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; row-gap: 10px; align-items: center; padding: 16px; }
-  .svc-body { display: contents; }
-  .svc-card h3 { grid-column: 2; grid-row: 1; margin: 0; padding-right: 36px; }
-  .svc-card p { grid-column: 1 / -1; grid-row: 2; }
-  .svc-arrow { top: 24px; right: 14px; }
-}
+/* short laptop screens: tighten so the whole panel stays on screen */
 @media (min-width: 1101px) and (max-height: 800px) {
-  #sv.svc-grid { gap: 10px; margin-top: 4px; }
-  .svc-card { padding: 12px 14px; gap: 7px; border-radius: 16px; }
-  .svc-ico { width: 38px; height: 38px; border-radius: 12px; }
-  .svc-ico svg { width: 19px; height: 19px; }
-  .svc-arrow { top: 12px; right: 14px; width: 26px; height: 26px; }
-  .svc-card h3 { font-size: .96rem; margin-bottom: 4px; }
-  .svc-card p { font-size: .79rem; line-height: 1.45; }
-  #services .wh { margin-bottom: 8px !important; }
-  #services .wh .lead { margin-top: 6px !important; }
+  #services .svc-row a { padding-block: 8px; }
+  #services .svc-row p { font-size: .8rem; line-height: 1.42; }
+  #services .svc-row h3 { font-size: .96rem; }
+  #services .svc-stage { margin-top: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { .svc-card, .svc-ico, .svc-arrow { transition: none; } .svc-card:hover { transform: none; } }
+@media (min-width: 1101px) and (max-height: 740px) {
+  #services .svc-row a { padding-block: 5px; }
+  #services .svc-stage { margin-top: 10px; }
+  #services .svc-lead { padding: 22px 26px; gap: 18px; }
+}
+/* tablet and phone: lead on top, rows full width with title above the line */
+@media (max-width: 1100px) {
+  #services .svc-stage { grid-template-columns: minmax(0, 1fr); }
+  #services .svc-lead { gap: 22px; }
+  #services .svc-lead p { max-width: 60ch; }
+}
+@media (max-width: 640px) {
+  #services .svc-row a { grid-template-columns: minmax(0, 1fr) 30px; row-gap: 4px; padding: 14px 8px; }
+  #services .svc-row h3 { grid-column: 1; grid-row: 1; }
+  #services .svc-go { grid-column: 2; grid-row: 1; }
+  #services .svc-row p { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .svc-cta, #services .svc-row a, #services .svc-go { transition: none; }
+  #services .svc-row a:hover .svc-go { transform: none; }
+}
 </style>
 
 <style id="beacon-menu-frost">
@@ -10291,6 +10262,50 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
 #nav .links a[aria-current]:not(.btn) { background: rgba(255, 255, 255, .70); }
 @media (prefers-reduced-transparency: reduce) {
   #nav .links { background: #fff8e6 !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+</style>
+
+<style id="beacon-solid-boxes">
+/* beacon-solid-boxes: every box that was still see-through (hero tag, pill and logo strip, eyebrow pills, calculator inputs and result boxes, roadmap steps, review cards, map and chat, contact cards) takes the same near-solid look as the section panels, with no backdrop blur. */
+.hero-ceo-tag, #hero-pill-anim.hero-pill, .lg.lg-strip, .eb, .eb.beacon-roadmap-kicker,
+#calcCountry, #calcProfitInput, .calc-display-panel, .calc-bars-wrapper, .calc-savings-box,
+.train-step-content, .rc, .rcta, .location-map-shell, #faq-chat.loc-chat, .chat-head, .chat-input,
+.beacon-cta4-service, .beacon-cta4-float {
+  background-color: rgba(250, 252, 255, .96) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+.hero-ceo-tag { background-image: none !important; }
+/* the white hairlines these boxes had vanish on a solid surface, so give them the panels' blue hairline */
+.hero-ceo-tag, #calcCountry, #calcProfitInput, .calc-display-panel, .calc-bars-wrapper, .location-map-shell, #faq-chat.loc-chat, .beacon-cta4-float {
+  border-color: rgba(0, 74, 173, .12) !important;
+}
+</style>
+
+<style id="beacon-panel-rhythm">
+/* beacon-panel-rhythm: one fixed gap between every pair of section panels. Desktop sections used to be forced to the full screen height with the panel centred, so the gap between two panels depended on how tall each one happened to be (44px to 253px). Now sections are as tall as their panel plus half the gap on each side. */
+:root { --panel-gap: 56px; }
+@media (min-width: 1024px) {
+  :root { --panel-gap: clamp(44px, 7vh, 72px); }
+  html { scroll-padding-top: 76px; }
+  .snap-section:not(#hero) {
+    min-height: 0 !important;
+    padding-top: calc(var(--panel-gap) / 2) !important;
+    padding-bottom: calc(var(--panel-gap) / 2) !important;
+  }
+  #calc.snap-section { padding-top: var(--panel-gap) !important; }       /* same gap under the hero */
+  #contact.snap-section { padding-bottom: var(--panel-gap) !important; }  /* and above the footer */
+}
+@media (max-width: 1023px) {
+  #calc.snap-section { padding-top: var(--panel-gap) !important; }
+  #contact.snap-section { padding-bottom: var(--panel-gap) !important; }
+}
+</style>
+
+<style id="beacon-about-portrait">
+/* beacon-about-portrait: a larger portrait column so the photo carries the left side of Who We Are. */
+@media (min-width: 1024px) {
+  #about .about-left-wrapper { grid-template-columns: minmax(0, 340px) minmax(0, 1fr) !important; gap: clamp(32px, 4.4vw, 64px) !important; max-width: 920px; }
+  #about .portrait-card { max-height: 52vh; }
 }
 </style>
 
