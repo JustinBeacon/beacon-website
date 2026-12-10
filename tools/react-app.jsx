@@ -3384,7 +3384,7 @@ const StackGallery = ({ images, visible = 4, spread = 0.5, depth = 0.5, threshol
             onClick={() => onCardClick(imageIndex)}
           >
             <div className="stack-gallery-card-face">
-              <img src={images[imageIndex]} alt={(typeof GALLERY_ALTS !== 'undefined' && GALLERY_ALTS[imageIndex]) || `BEACON gallery photo ${imageIndex + 1}`} draggable={false}
+              <img src={images[imageIndex]} alt={(() => { const m = /photo(\d+)\.jpg/.exec(images[imageIndex] || ''); const n = m ? parseInt(m[1], 10) : 0; return (typeof GALLERY_ALTS !== 'undefined' && n && GALLERY_ALTS[n - 1]) || `BEACON gallery photo ${n || imageIndex + 1}`; })()} draggable={false}
                 loading={position < visible ? 'eager' : 'lazy'} />
             </div>
           </div>
