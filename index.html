@@ -30,7 +30,7 @@
  "legalName": "Al Manal BEACON LLC",
  "description": "Business setup, company formation, visas, PRO services, corporate banking and corporate tax advisory in Dubai and across the UAE.",
  "url": "https://beaconuae.com/",
- "logo": "https://beaconuae.com/assets/logo.png",
+ "logo": "https://beaconuae.com/assets/beaconlogo-640.png",
  "image": "https://beaconuae.com/assets/kingahero.webp",
  "email": "info@beaconuae.com",
  "telephone": "+971547775023",
@@ -82,7 +82,8 @@
  ]
 }
 </script>
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" type="image/png" href="assets/beaconlogo-320.png">
+<link rel="apple-touch-icon" href="assets/beaconlogo-320.png">
 <!-- start the 3D city download right away, in parallel with the scripts, instead of after they all finish -->
 <link rel="preload" href="assets/dubai_city_enhanced.glb" as="fetch" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -3170,7 +3171,7 @@ select:focus { outline: none; border-color: var(--orange); }
 
 <nav id="nav" aria-label="Main">
   <a class="brand" href="#top" aria-label="BEACON home">
-    <img src="assets/logo.png" alt="BEACON UAE" width="120" height="34" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'BEACON'}))">
+    <img src="assets/beaconlogo-320.png" alt="BEACON UAE" width="320" height="260" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'BEACON'}))">
   </a>
   <span class="nav-section" id="navSection">Home</span>
   <div class="links" id="lk">
@@ -3660,7 +3661,7 @@ select:focus { outline: none; border-color: var(--orange); }
       </div>
       <div class="loc-chat" id="faq-chat" role="region" aria-label="BEACON FAQ assistant">
         <div class="chat-head">
-          <span class="chat-avatar"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"></span>
+          <span class="chat-avatar"><img src="assets/beaconlogo-320.png" alt="" onerror="this.style.display='none'"></span>
           <span class="chat-head-text"><b>BEACON Assistant</b><span><i class="chat-online" aria-hidden="true"></i>Ask about setting up in the UAE</span></span>
         </div>
         <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
@@ -3744,7 +3745,7 @@ select:focus { outline: none; border-color: var(--orange); }
 
     <div class="sf-grid">
       <div class="sf-col sf-brand">
-        <img src="assets/logo.png" alt="BEACON UAE" width="120" height="34">
+        <img src="assets/beaconlogo-320.png" alt="BEACON UAE" width="320" height="260" loading="lazy">
         <p>Business setup, visas, PRO services and corporate tax advisory for entrepreneurs expanding into the UAE.</p>
         <p class="sf-rating"><span aria-hidden="true">★︎★︎★︎★︎★︎</span> 4.8 from 55 Google reviews</p>
         <div class="sf-social">
@@ -10153,6 +10154,12 @@ svg.ico.ico-fill { fill: currentColor; stroke: none; }
 html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.lite #calc .calc-left-wrapper, html.lite #about .about-left-wrapper, html.lite #why .why-right-wrapper, html.lite #services .wrap, html.lite #packages .packages-left-wrapper, html.lite #team .wrap, html.lite #gallery .wrap, html.lite #location .location-wrap, html.lite .beacon-roadmap-glass-shell, html.lite #beacon-roadmap-glass-shell, html.lite #contact .beacon-cta4 { background: linear-gradient(135deg, rgba(247,251,255,.93), rgba(240,247,255,.88)) !important; }
 html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important; }
+
+/* beacon-hero-solid: Kinga is fully opaque. The old mask faded her torso to transparent over the last 15%, so the city showed through her arms and jacket. */
+#hero .hero-image-col img { -webkit-mask-image: none !important; mask-image: none !important; opacity: 1; }
+
+/* beacon-logo: the new logo is taller than the old one, so the footer copy gets more room and the text under the wordmark stays legible */
+.sf-brand img { height: 64px; width: auto; margin-bottom: 14px; }
 </style>
 
 <script id="beacon-nav-pill-js">
