@@ -7478,7 +7478,7 @@ void main() {
       })
     );
   };
-  const galleryItems = Array.from({ length: 36 }, (_, i) => `assets/gallery/photo${i + 1}.jpg`);
+  const galleryItems = [26].concat(Array.from({ length: 36 }, (_, i) => i + 1).filter(n => n !== 1 && n !== 26)).map(n => `assets/gallery/photo${n}.jpg`);
   const GALLERY_ALTS = ["Client consultation at the BEACON office in Dubai", "A client checks details on his phone during a meeting with a BEACON advisor", "Clients with the BEACON team after a visa appointment", "A client at a UAE residency visa medical test", "Clients at a Dubai government service centre during visa processing", "Three clients smiling at a Dubai government service centre", "Two BEACON advisors in a meeting room overlooking Dubai", "A business setup consultation over coffee", "A client listening during a business setup meeting", "A client in discussion with a BEACON advisor", "Guests at a BEACON business seminar", "A BEACON advisor meets a client in a glass-walled meeting room", "A client during a company formation consultation", "A client in a meeting with a BEACON advisor", "A client and advisor review plans on a laptop", "A client meeting with a BEACON advisor in the office", "Kinga Szabo, BEACON founder, at a client meeting", "Two clients talking during a meeting", "A client meeting in a bright Dubai office", "A BEACON advisor at the meeting table", "A client and advisor in conversation at a meeting table", "A warm welcome between a client and a BEACON team member", "Kinga Szabo speaking on a business podcast", "A BEACON advisor smiling during an interview", "Guests at a Dubai business networking event", "Kinga Szabo with a guest at a business event in Dubai", "A guest speaking on a business podcast", "A client at a meeting in Dubai", "Kinga Szabo with a guest at an event", "A client listening during a consultation", "Guests at a business lunch", "A client checks his phone during a meeting", "A smiling client during a consultation", "Kinga Szabo on a business podcast", "Kinga Szabo with a guest at an event", "Kinga Szabo with a guest at an event"];
   const mount = document.getElementById("depth-carousel-root");
   if (mount) {
@@ -10288,11 +10288,11 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
 </style>
 
 <style id="beacon-panel-rhythm">
-/* beacon-panel-rhythm: one fixed gap between every pair of section panels. Desktop sections used to be forced to the full screen height with the panel centred, so the gap between two panels depended on how tall each one happened to be (44px to 253px). Now sections are as tall as their panel plus half the gap on each side. */
-:root { --panel-gap: 56px; }
+/* beacon-panel-rhythm: one fixed gap between every pair of section panels. Sections are as tall as their panel plus half the gap above and below, so every gap is identical whatever the panel height. Jumping to a section (nav, dots) lands the panel just under the nav. */
+:root { --panel-gap: 76px; }
 @media (min-width: 1024px) {
-  :root { --panel-gap: clamp(44px, 7vh, 72px); }
-  html { scroll-padding-top: 76px; }
+  :root { --panel-gap: clamp(88px, 14vh, 140px); }
+  html { scroll-padding-top: calc(92px - var(--panel-gap) / 2); }
   .snap-section:not(#hero) {
     min-height: 0 !important;
     padding-top: calc(var(--panel-gap) / 2) !important;
@@ -10302,6 +10302,11 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
   #contact.snap-section { padding-bottom: var(--panel-gap) !important; }  /* and above the footer */
 }
 @media (max-width: 1023px) {
+  html { scroll-padding-top: calc(78px - var(--panel-gap) / 2) !important; }
+  .snap-section:not(#hero) {
+    padding-top: calc(var(--panel-gap) / 2) !important;
+    padding-bottom: calc(var(--panel-gap) / 2) !important;
+  }
   #calc.snap-section { padding-top: var(--panel-gap) !important; }
   #contact.snap-section { padding-bottom: var(--panel-gap) !important; }
 }
