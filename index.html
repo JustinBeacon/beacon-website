@@ -10271,6 +10271,16 @@ html.lite #calc .calc-card-outer { background: rgba(246,250,255,.94) !important;
 @media (max-width: 760px) { #why .wl-txt h3 { font-size: 1rem; } }
 </style>
 
+<style id="beacon-solid-panels">
+/* beacon-solid-panels: the section panels are near-solid instead of frosted glass. Text reads clearly, and the browser no longer re-blurs a live 3D scene behind every panel on every frame (the costly part on integrated graphics). */
+#calc .calc-left-wrapper, #about .about-left-wrapper, #why .why-right-wrapper, #services .wrap, #packages .packages-left-wrapper,
+#team .wrap, #gallery .wrap, #location .location-wrap, .beacon-roadmap-glass-shell, #beacon-roadmap-glass-shell, #contact .beacon-cta4 {
+  background: linear-gradient(135deg, rgba(248, 251, 255, .96), rgba(241, 247, 255, .93)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#calc .calc-card-outer { background: rgba(250, 252, 255, .97) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+</style>
+
 <script id="beacon-nav-pill-js">
 (() => {
   const nav = document.getElementById('nav'), panel = document.getElementById('lk'), btn = document.getElementById('mb');
