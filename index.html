@@ -10058,10 +10058,8 @@ svg.ico.ico-fill { fill: currentColor; stroke: none; }
 #team .ta-overlay b { font-size: .72rem; line-height: 1.15; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 #team .ta-overlay span { font-size: .62rem; line-height: 1.25; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
-/* beacon-lite: light render path. Glass panels lose the backdrop blur (the costly part on integrated graphics) and gain a little more body instead. */
+/* beacon-lite: light render path. Glass panels lose the backdrop blur (the costly part on integrated graphics). Panel and box colour is NOT changed here: it comes from beacon-uniform-boxes so lite mode looks identical to normal mode. */
 html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html.lite #calc .calc-left-wrapper, html.lite #about .about-left-wrapper, html.lite #why .why-right-wrapper, html.lite #services .wrap, html.lite #packages .packages-left-wrapper, html.lite #team .wrap, html.lite #gallery .wrap, html.lite #location .location-wrap, html.lite .beacon-roadmap-glass-shell, html.lite #beacon-roadmap-glass-shell, html.lite #contact .beacon-cta4 { background: linear-gradient(135deg, rgba(247,251,255,.93), rgba(240,247,255,.88)) !important; }
-html.lite #calc .calc-card-outer { background: rgba(251,253,255,.985) !important; }
 
 /* beacon-hero-solid: Kinga is fully opaque. The old mask faded her torso to transparent over the last 15%, so the city showed through her arms and jacket. */
 #hero .hero-image-col img { -webkit-mask-image: none !important; mask-image: none !important; opacity: 1; }
