@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded",()=>{if(!document.documentElement.d
 html {
   background: #f6f8fc;
   scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: y proximity;
   overflow-y: scroll;
   height: 100%;
 }
@@ -155,7 +155,7 @@ a { color: inherit; text-decoration: none; }
 /* Dedicated Fullscreen Section Snap Shell */
 .snap-section {
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-snap-stop: normal;
   min-height: 100vh;
   min-height: 100dvh;
   height: 100dvh;
@@ -3881,26 +3881,16 @@ lk.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 /* --- PER-SECTION TRANSITIONS (Choreographed Entrance for Each Slide) --- */
 
 // 0. Hero Sequence
-const heroTl = gsap.timeline();
-heroTl.fromTo("#hero-pill-anim", 
-        { y: 20, opacity: 0, filter: "blur(10px)" }, 
-        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" })
-      .fromTo("#hero-heading", 
-        { y: 30, opacity: 0, filter: "blur(12px)" }, 
-        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, "-=0.6")
-      .fromTo("#hero-lead", 
-        { y: 20, opacity: 0, filter: "blur(8px)" }, 
-        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, "-=0.6")
-      .fromTo("#hero-actions", 
-        { y: 20, opacity: 0, filter: "blur(8px)" }, 
-        { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, "-=0.6")
-      .fromTo("#kinga-hero-img", 
-        { y: 60, opacity: 0, scale: 0.96, filter: "blur(15px)" }, 
-        { y: 0, opacity: 1, scale: 1, filter: "blur(0px)", duration: 1.2, ease: "power3.out" }, "-=1");
+const heroTl = gsap.timeline({ defaults: { duration: 0.55, ease: "power3.out" } });
+heroTl.fromTo("#hero-pill-anim", { y: 14, opacity: 0 }, { y: 0, opacity: 1 })
+      .fromTo("#hero-heading",   { y: 22, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
+      .fromTo("#hero-lead",      { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
+      .fromTo("#hero-actions",   { y: 16, opacity: 0 }, { y: 0, opacity: 1 }, "-=0.4")
+      .fromTo("#kinga-hero-img", { y: 36, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.8 }, "-=0.7");
 
 // 1. Calc Section
 const calcTl = gsap.timeline({
-  scrollTrigger: { trigger: "#calc", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#calc", start: "top 82%", toggleActions: "play none none none" }
 });
 calcTl.fromTo("#calc .wh .eb",
   { y: 18, opacity: 0 },
@@ -3954,15 +3944,15 @@ calcTl.fromTo("#calc .wh .eb",
 
 // 2. About Section
 const aboutTl = gsap.timeline({
-  scrollTrigger: { trigger: "#about", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#about", start: "top 82%", toggleActions: "play none none none" }
 });
 aboutTl.fromTo(".landmark-burj-al-arab",
   { x: 90, opacity: 0, scale: 0.94 },
   { x: 0, opacity: 1, scale: 1, duration: 1, ease: "power3.out" }
 )
 .fromTo(".about-left-wrapper .abp",
-  { scale: 0.88, opacity: 0, y: 30 },
-  { scale: 1, opacity: 1, y: 0, duration: 0.8, ease: "back.out(1.4)" },
+  { scale: 0.95, opacity: 0, y: 24 },
+  { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
   "-=0.7"
 )
 .fromTo(".about-left-wrapper .stagger-abt > *",
@@ -3973,7 +3963,7 @@ aboutTl.fromTo(".landmark-burj-al-arab",
 
 // 3. Why UAE Section
 const whyTl = gsap.timeline({
-  scrollTrigger: { trigger: "#why", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#why", start: "top 82%", toggleActions: "play none none none" }
 });
 whyTl.fromTo(".landmark-emirates-towers",
   { x: -90, opacity: 0, scale: 0.94 },
@@ -3995,21 +3985,21 @@ whyTl.fromTo(whyRows,
 
 // 4. Services Section — reveal cards as the user scrolls into view
 const servTl = gsap.timeline({
-  scrollTrigger: { trigger: "#services", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#services", start: "top 82%", toggleActions: "play none none none" }
 });
 servTl.fromTo("#services .wh > *",
   { y: 20, opacity: 0 },
   { y: 0, opacity: 1, duration: 0.55, stagger: 0.09, ease: "power3.out" }
 )
 .fromTo(".service-card",
-  { y: 54, opacity: 0, rotationX: 16, scale: 0.9 },
-  { y: 0, opacity: 1, rotationX: 0, scale: 1, duration: 0.8, stagger: 0.09, ease: "back.out(1.25)" },
+  { y: 26, opacity: 0, scale: 0.96 },
+  { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.05, ease: "power3.out" },
   "-=0.25"
 );
 
 // 5. Packages Section
 const packTl = gsap.timeline({
-  scrollTrigger: { trigger: "#packages", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#packages", start: "top 82%", toggleActions: "play none none none" }
 });
 packTl.fromTo(".landmark-dubai-frame",
   { x: 90, opacity: 0, scale: 0.92 },
@@ -4023,7 +4013,7 @@ packTl.fromTo(".landmark-dubai-frame",
 
 // 6. How It Works Transition
 const howTl = gsap.timeline({
-  scrollTrigger: { trigger: "#how", start: "top 65%", toggleActions: "play none none reverse" }
+  scrollTrigger: { trigger: "#how", start: "top 82%", toggleActions: "play none none none" }
 });
 howTl.fromTo("#how .wh > *",
   { y: 20, opacity: 0 },
@@ -4032,16 +4022,20 @@ howTl.fromTo("#how .wh > *",
 
 // Animate the entire roadmap glass shell, including its heading and accordion, on scroll.
 gsap.fromTo("#beacon-roadmap-glass-shell",
-  { y: 54, opacity: 0, scale: 0.975 },
-  { y: 0, opacity: 1, scale: 1, duration: 1.05, ease: "power3.out",
-    scrollTrigger: { trigger: "#beacon-roadmap-glass-shell", start: "top 82%", toggleActions: "play none none reverse" } }
+  { y: 30, opacity: 0, scale: 0.985 },
+  { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out",
+    scrollTrigger: { trigger: "#beacon-roadmap-glass-shell", start: "top 88%", toggleActions: "play none none none" } }
 );
 gsap.fromTo("#beacon-roadmap-glass-shell .beacon-roadmap-heading > *",
   { y: 20, opacity: 0 },
-  { y: 0, opacity: 1, duration: 0.65, stagger: 0.12, ease: "power2.out",
-    scrollTrigger: { trigger: "#beacon-roadmap-glass-shell", start: "top 78%", toggleActions: "play none none reverse" } }
+  { y: 0, opacity: 1, duration: 0.45, stagger: 0.07, ease: "power2.out",
+    scrollTrigger: { trigger: "#beacon-roadmap-glass-shell", start: "top 85%", toggleActions: "play none none none" } }
 );
 
+
+// Faster entrances: same choreography, played at 1.9x so content is readable as the section lands.
+[calcTl, aboutTl, whyTl, servTl, packTl, howTl].forEach(tl => tl.timeScale(1.9));
+calcTl.timeScale(2.6);   // the calculator timeline is the longest chain, so it needs a bigger boost
 
 // ===== Skyline: black-and-white towers drift behind the page; each landmark "wakes up" in its section =====
 (() => {
@@ -9045,7 +9039,7 @@ html[data-bg3d] #skyline-layer, html[data-bg3d] .landmark-art { display: none !i
     if (!ready) { raf = -1; setTimeout(() => { raf = requestAnimationFrame(tick); }, 100); return; }   // nothing to draw yet
     if (!readyAt) readyAt = now;
     aim();
-    const k = reduce ? 1 : 1 - Math.exp(-dt * 4.5);
+    const k = reduce ? 1 : 1 - Math.exp(-dt * 6.5);
     let moving = false;
     for (const p in cur) { const dlt = tgt[p] - cur[p]; cur[p] += dlt * k; if (Math.abs(dlt) > (p === 'o' ? .002 : .01)) moving = true; }
 
