@@ -105,6 +105,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<!-- Google tag (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7TTWETK0WT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7TTWETK0WT');
+</script>
 <script>if (window.THREE) document.documentElement.dataset.bg3d = "1";</script>
 <script id="beacon-lite-flag">
 /* ?lite=1 forces the light render path (no glass blur, cheaper 3D); ?lite=0 forces it off; otherwise a frame-time check decides (see beacon-lite-auto). */
@@ -10395,6 +10403,27 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
   }
 }
 </style>
+
+<script id="beacon-ga4-events">
+/* beacon-ga4-events: named GA4 events for the actions that matter. WhatsApp, CEO booking and Golden Visa clicks are caught on any matching link (including ones added later); the calculator fires once per visit on first use. */
+(function () {
+  function send(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  function where(el) { var s = el.closest && el.closest('section[id], footer, nav'); return s ? (s.id || s.tagName.toLowerCase()) : 'page'; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('wa.me/') > -1) send('whatsapp_click', { link_location: where(a) });
+    else if (href.indexOf('zohobookings') > -1) send('book_ceo_click', { link_location: where(a) });
+    else if (href.indexOf('goldenvisa4u.com') > -1) send('golden_visa_click', { link_location: where(a) });
+  }, true);
+  var calcSent = false;
+  function calcUsed() { if (calcSent) return; calcSent = true; send('calculator_use'); }
+  ['calcCountry', 'calcProfitInput'].forEach(function (id) {
+    var el = document.getElementById(id); if (!el) return;
+    el.addEventListener('input', calcUsed); el.addEventListener('change', calcUsed);
+  });
+})();
+</script>
 
 <script id="beacon-nav-pill-js">
 (() => {
