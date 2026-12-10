@@ -10389,6 +10389,17 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
 .lg.lg-strip { -webkit-mask-image: none !important; mask-image: none !important; }
 </style>
 
+<style id="beacon-phone-spacing">
+/* beacon-phone-spacing: on phones every panel has the same inner padding (28px on all four sides), so text and content start the same distance from the edge in every section. The distance between panels is already one fixed value (--panel-gap). */
+@media (max-width: 767px) {
+  #calc .calc-left-wrapper, #about .about-left-wrapper, #why .why-right-wrapper, #services .wrap,
+  #packages .packages-left-wrapper, #how .beacon-roadmap-glass-shell, #team .wrap, #gallery .wrap,
+  #location .location-wrap, #contact .beacon-cta4 {
+    padding: 28px !important;
+  }
+}
+</style>
+
 <script id="beacon-nav-pill-js">
 (() => {
   const nav = document.getElementById('nav'), panel = document.getElementById('lk'), btn = document.getElementById('mb');
