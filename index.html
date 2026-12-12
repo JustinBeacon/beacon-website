@@ -3371,7 +3371,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
       </p>
       <div class="hero-actions" id="hero-actions">
         <button type="button" class="btn mag-btn" data-get-started data-loc="hero">
-          Show Me How <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+          Show Me How
         </button>
         <a class="btn ghost mag-btn" data-loc="hero" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">
           Book CEO Consultation
@@ -10765,6 +10765,14 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
 /* Hero: "Get started" is the primary button, "Book CEO Consultation" the quiet second one */
 #hero .hero-actions .btn.ghost { background: #fff; color: var(--blue); border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(0, 55, 125, .08); }
 #hero .hero-actions .btn.ghost:hover { border-color: var(--orange); box-shadow: 0 10px 24px rgba(0, 55, 125, .14); }
+/* Show Me How: no arrow; an orange glow with a slow pulse so it draws the eye */
+#hero .hero-actions [data-get-started] { position: relative; isolation: isolate; box-shadow: 0 0 18px rgba(255, 117, 31, .55), 0 10px 32px rgba(255, 117, 31, .45); }
+#hero .hero-actions [data-get-started]::before { content: ""; position: absolute; inset: -4px; z-index: -1; border-radius: inherit; background: rgba(255, 117, 31, .5); filter: blur(14px); opacity: .55; pointer-events: none; }
+#hero .hero-actions [data-get-started]:hover, #hero .hero-actions [data-get-started]:focus-visible { box-shadow: 0 0 26px rgba(255, 117, 31, .7), 0 14px 38px rgba(255, 117, 31, .55); }
+@media (prefers-reduced-motion: no-preference) {
+  #hero .hero-actions [data-get-started]::before { animation: beacon-glow 2.8s ease-in-out infinite; }
+  @keyframes beacon-glow { 0%, 100% { opacity: .4; transform: scale(.98); } 50% { opacity: .95; transform: scale(1.1); } }
+}
 @media (max-width: 767px) {
   #hero .hero-actions { flex-direction: column !important; align-items: flex-end !important; gap: 8px !important; }
   #hero .hero-actions .btn { width: auto; }
