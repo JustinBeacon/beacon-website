@@ -3334,6 +3334,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
     <a href="#services">Services<small>Company setup, visas, banking and more</small></a>
     <a href="#packages">Packages<small>Mainland and Free Zone packages</small></a>
     <a href="#how">How It Works<small>Five steps to your trade licence</small></a>
+    <a href="guides/">Guides<small>Free Zone vs Mainland and setup steps</small></a>
     <a href="#team">Team<small>Meet the specialists</small></a>
     <a href="#gallery">Gallery &amp; Reviews<small>Life in Dubai and client stories</small></a>
     <a href="#location">FAQ<small>Visit us or ask a quick question</small></a>
@@ -3365,7 +3366,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
       </h1>
       <p class="lead" id="hero-lead">
         BEACON structures your Free Zone or Mainland licensing, executive visas, corporate bank accounts, and tax compliance with full legal sovereignty.
-        <span class="lead-edge"><b>Our edge is speed:</b> Mainland in 3–5 business days, Free Zone in 5–7, depending on when we receive your documents.</span>
+        <span class="lead-edge"><b>Up and running in days:</b> Mainland in 3–5 business days, Free Zone in 5–7, depending on when we receive your documents.</span>
       </p>
       <div class="hero-actions" id="hero-actions">
         <a class="btn mag-btn" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">
@@ -3849,6 +3850,12 @@ html.ldg, html.ldg body { overflow: hidden !important; }
       <p class="eb">Visit &amp; Ask BEACON</p>
       <h2 id="location-title">Find Us. Ask Us Anything.</h2>
       <p class="lead">Visit our Dubai office, or ask about company setup in Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah or Fujairah.</p>
+      <div class="loc-guides" role="group" aria-label="BEACON guides">
+        <span class="loc-guides-label">Read first</span>
+        <a href="guides/free-zone-vs-mainland-company-dubai/">Free Zone vs Mainland</a>
+        <a href="guides/how-to-set-up-a-company-in-dubai/">How company setup works</a>
+        <a class="all" href="guides/">All guides <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
     <div class="loc-grid">
       <div class="loc-map">
@@ -3987,7 +3994,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
       <div class="sf-col">
         <h3>Services</h3>
         <ul>
-          <li><a href="company-formation/">Company Formation</a></li><li><a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a></li>
+          <li><a href="company-formation/">Company Formation</a></li><li><a href="guides/">Guides</a></li><li><a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a></li>
           <li><a href="pro/">PRO Support</a></li><li><a href="#services">Accounting &amp; Tax</a></li>
           <li><a href="#services">Intellectual Property</a></li><li><a href="#services">Corporate Banking</a></li>
         </ul>
@@ -10651,6 +10658,17 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
 }
 </style>
 
+<style id="beacon-loc-guides">
+#location .loc-guides{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;margin:14px auto 0}
+@media (min-width:901px){#location .loc-grid{height:clamp(390px,calc(60vh - 56px),484px)}}
+#location .loc-guides-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#c2490a;margin-right:2px}
+#location .loc-guides a{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid rgba(0,74,173,.18);color:#00306f;font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 1px 2px rgba(12,42,92,.06),0 6px 16px -8px rgba(12,42,92,.18);transition:transform .16s cubic-bezier(.23,1,.32,1),border-color .16s,box-shadow .16s}
+#location .loc-guides a.all{background:#ff751f;border-color:#ff751f;color:#fff}
+@media (hover:hover) and (pointer:fine){#location .loc-guides a:hover{transform:translateY(-1px);border-color:#004aad}#location .loc-guides a.all:hover{border-color:#ff751f;box-shadow:0 8px 20px -8px rgba(255,117,31,.6)}}
+#location .loc-guides a:active{transform:scale(.97)}
+#location .loc-guides a:focus-visible{outline:2px solid #004aad;outline-offset:2px}
+@media (max-width:640px){#location .loc-guides{margin-top:12px}#location .loc-guides-label{flex-basis:100%;text-align:center}}
+</style>
 <script id="beacon-ga4-events">
 /* beacon-ga4-events: named GA4 events for the actions that matter. WhatsApp, CEO booking and Golden Visa clicks are caught on any matching link (including ones added later); the calculator fires once per visit on first use. */
 (function () {
@@ -10664,6 +10682,7 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
     else if (href.indexOf('goldenvisa4u.com') > -1) send('golden_visa_click', { link_location: where(a) });
     else if (href === 'pro/' || href.indexOf('/pro/') > -1) send('pro_click', { link_location: where(a) });
     else if (href.indexOf('company-formation') > -1) send('company_formation_click', { link_location: where(a) });
+    else if (href.indexOf('guides/') > -1) send('guide_click', { link_location: where(a) });
   }, true);
   var calcSent = false;
   function calcUsed() { if (calcSent) return; calcSent = true; send('calculator_use'); }
