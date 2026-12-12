@@ -1,0 +1,152 @@
+/* BEACON glass: a light, Apple-style layer for Company Formation, the guides and Get started.
+   Loaded after each page's own <style>, so it restyles surfaces without touching layout.
+   Palette: blue, white and orange only. Frosted panels sit over a soft blue / sky / peach backdrop. */
+
+:root {
+  --ink: #004aad; --muted: #1f4f9f; --soft: #3f6aaf;   /* text is brand blue */
+  --paper: #eef4fd; --line: rgba(0, 74, 173, .12);
+  --orange: #ff751f; --orange-deep: #ff751f; --orange-ink: #ff751f; --orange-text: #ff751f;   /* Beacon orange, nothing darker */
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .5));
+  --glass-strong: linear-gradient(155deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7));
+  --glass-quiet: rgba(255, 255, 255, .66);
+  --glass-line: rgba(255, 255, 255, .88);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 1px 2px rgba(0, 40, 100, .05), 0 24px 56px rgba(0, 48, 111, .12);
+  --glass-shadow-quiet: 0 1px 2px rgba(0, 40, 100, .04), 0 10px 28px rgba(0, 48, 111, .07);
+  --blur: blur(22px) saturate(1.7);
+}
+
+/* backdrop: colour for the glass to pick up, fixed so it drifts behind panels as you scroll */
+body { background: #eaf2fd; }
+body::before {
+  background:
+    radial-gradient(60vmax 46vmax at 96% -6%, rgba(30, 118, 255, .26), transparent 64%),
+    radial-gradient(50vmax 44vmax at -14% 34%, rgba(88, 190, 255, .24), transparent 64%),
+    radial-gradient(44vmax 38vmax at 94% 58%, rgba(255, 146, 70, .2), transparent 66%),
+    radial-gradient(54vmax 40vmax at 2% 108%, rgba(0, 74, 173, .16), transparent 64%),
+    linear-gradient(180deg, #f8fbff 0%, #eef4fd 100%);
+}
+
+/* type: large, tight, near-black blue */
+h1, h2 { font-weight: 700; letter-spacing: -.036em; color: var(--ink); }
+.prose h2, .gcard h2 { letter-spacing: -.028em; }
+h1 .blue { color: var(--blue); }
+.eyebrow, .step small, .gcard small { display: none !important; }
+
+/* nav */
+.nav { background: rgba(255, 255, 255, .58); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 10px 34px rgba(0, 48, 111, .14), 0 0 0 1px rgba(255, 255, 255, .7); }
+@media (hover: hover) and (pointer: fine) { .nav-links a:hover { background: rgba(255, 255, 255, .7); } }
+
+/* buttons: orange is the one loud thing, glass is the quiet second choice */
+.btn-primary, .btn-orange { background: #ff751f; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px rgba(255, 117, 31, .38); }
+.btn-ghost, .btn-white { background: rgba(255, 255, 255, .62); color: var(--blue); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .92), 0 6px 18px rgba(0, 48, 111, .1); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover, .btn-orange:hover { background: #ff8238; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 14px 32px rgba(255, 117, 31, .48); }
+  .btn-ghost:hover, .btn-white:hover { background: rgba(255, 255, 255, .88); }
+}
+.hero-alt { color: var(--muted); }
+.hero-alt a { color: var(--blue); }
+
+/* big glass panels (these carry the blur) */
+.licence, .clock, .route-card, .route-claim, .docs, .num, .step .card, .tile, .cmp, .pick, .answer, .gcard, .cta {
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.licence { background: var(--glass-strong); }
+.licence::before { border-color: rgba(0, 74, 173, .12); }
+.chip { background: rgba(255, 255, 255, .86); box-shadow: var(--glass-shadow-quiet); }
+
+/* quieter glass (no blur, so the page stays light to scroll) */
+.zone, .faq details, .qs li, .guide-checks li, .related a, .who div, .checks li, .toc a.on {
+  background: var(--glass-quiet); border: 1px solid rgba(255, 255, 255, .8); box-shadow: var(--glass-shadow-quiet);
+}
+.docs .checks li { background: rgba(255, 255, 255, .6); box-shadow: none; }
+.related a { color: var(--blue); }
+@media (hover: hover) and (pointer: fine) { .related a:hover { background: rgba(255, 255, 255, .92); box-shadow: var(--glass-shadow-quiet); } }
+.toc a { background: transparent; }
+@media (max-width: 1020px) { .toc a { background: var(--glass-quiet); border: 1px solid rgba(255, 255, 255, .8); box-shadow: var(--glass-shadow-quiet); } }
+@media (hover: hover) and (pointer: fine) { .toc a:hover { background: rgba(255, 255, 255, .6); } }
+
+/* labels become plain, sentence-case text */
+.clock small, .route-card dt, .foot h3, .tile .k, .who b, .toc h2, .answer h2, .cmp .tag { text-transform: none; letter-spacing: 0; font-weight: 700; }
+.clock small, .route-card dt, .tile .k, .who b, .cmp .tag { font-size: .84rem; color: var(--soft); }
+.foot h3 { font-size: .9rem; color: var(--ink); }
+.toc h2 { font-size: .86rem; color: var(--soft); }
+.answer h2 { font-size: 1.15rem; color: var(--ink); opacity: 1; margin-bottom: 16px; }
+.answer li { color: var(--muted); }
+.answer li b { color: var(--blue); }
+
+/* Free Zone / Mainland: iOS-style segmented control, light claim card */
+.seg { background: rgba(70, 100, 160, .14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.seg-pill { background: #fff; box-shadow: 0 2px 10px rgba(0, 30, 80, .18); }
+.seg button[aria-selected="true"] { color: var(--blue); }
+.route-claim { color: var(--ink); }
+.route-claim .big { color: var(--blue); }
+.route-claim p { color: var(--muted); }
+.route-claim .own { color: var(--soft); }
+.route-claim::after { background-image: url(/assets/beacon-mark-blue.png); opacity: .1; }
+
+/* tax: three big numbers on glass, no more full-width blue band */
+.tax { background: none; color: var(--ink); }
+.tax h2 { color: var(--ink); }
+.tax .sub { color: var(--muted); }
+.tax .fine { color: var(--soft); }
+.num b { color: var(--blue); }
+.num b em { color: #ff751f; }
+.num > span { color: var(--muted); }
+
+/* closing panel: tinted glass with the emblem as a watermark */
+.cta { background: linear-gradient(135deg, rgba(0, 74, 173, .15), rgba(255, 255, 255, .64) 55%, rgba(255, 255, 255, .5)); color: var(--ink); }
+.cta h2 { color: var(--ink); }
+.cta p { color: var(--muted) !important; }
+.cta-alt a { color: var(--blue); }
+.cta::after { background-image: url(/assets/beacon-mark-blue.png); opacity: .09; }
+
+/* guides: hero becomes one large frosted panel */
+.g-hero-panel { background: linear-gradient(135deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .52)); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.g-hero-panel::after { display: none; }
+.g-hero-art { filter: drop-shadow(0 26px 30px rgba(0, 48, 111, .22)); }
+.g-hero .crumbs { color: var(--soft); }
+.g-hero .crumbs a { color: var(--blue); }
+.g-hero h1 { color: var(--ink); text-shadow: none; }
+.g-hero h1 em { color: var(--orange-ink); }
+.g-hero .lede { color: var(--muted); }
+.g-hero .byline { color: var(--soft); }
+.g-hero .byline b { color: var(--ink); }
+.cmp .h > div { background: rgba(0, 74, 173, .08); color: var(--blue); text-transform: none; letter-spacing: 0; font-size: .92rem; }
+.cmp .r > div:first-child { color: var(--ink); }
+@media (max-width: 760px) { .cmp .r > div:first-child { background: rgba(0, 74, 173, .07); } }
+.step .dot { box-shadow: 0 8px 20px rgba(0, 74, 173, .3); }
+.gcard h2 { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .gcard:hover { box-shadow: var(--glass-shadow), 0 0 0 2px rgba(0, 74, 173, .35), 0 26px 54px rgba(0, 48, 111, .16); } }
+
+/* Get started page */
+.gs-copy .crumbs { color: var(--soft); }
+.gs-copy .crumbs a { color: var(--blue); }
+.gs-copy h1 { color: var(--ink); }
+.gs-copy h1 em { color: var(--orange-ink); }
+.gs-copy .lede { color: var(--muted); }
+.gs-points li { color: var(--ink); }
+.gs-points li::before { background: var(--orange); }
+.gs-card { background: var(--glass-strong); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.gs-panel .gs-mark { background-image: url(/assets/beacon-mark-blue.png); opacity: .08; }
+.gs-steps li { background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.gs-quick li::before { background: rgba(0, 74, 173, .1); }
+.gs-submit { background: #ff751f; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 12px 28px rgba(255, 117, 31, .38); }
+@media (hover: hover) and (pointer: fine) { .gs-submit:hover { background: #ff8238; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 16px 34px rgba(255, 117, 31, .48); } }
+.gs-quick li, .gs-card h2 { color: var(--ink); }
+.gs-card .gs-sub, .gs-consent { color: var(--muted); }
+
+.stamp { color: #ff751f; border-color: #ff751f; }
+.days i.win { background: rgba(255, 117, 31, .22); }
+.days i.on.win { background: #ff751f; }
+
+/* footer sits on the backdrop */
+footer { background: none; }
+
+/* no backdrop-filter, or the visitor asked for less transparency: calm, solid-ish panels */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root { --glass: rgba(255, 255, 255, .93); --glass-strong: rgba(255, 255, 255, .96); --blur: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: rgba(255, 255, 255, .94); --glass-strong: rgba(255, 255, 255, .97); --blur: none; }
+}

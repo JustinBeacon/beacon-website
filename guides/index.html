@@ -311,10 +311,12 @@ html{scroll-padding-top:96px}
 .cta{position:relative;overflow:hidden;isolation:isolate}
 .cta::after{content:"";position:absolute;z-index:-1;right:22px;top:50%;width:250px;height:177px;transform:translateY(-50%);background:url(/assets/beacon-mark-white.png) no-repeat center/contain;opacity:.11;pointer-events:none}
 @media (max-width:760px){.cta::after{right:-24px;width:200px;height:141px}}
+.cta-alt{margin-top:14px}.cta-alt a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 /* comparison header in solid blue */
 .cmp .h>div{background:var(--blue);color:#fff}
 
 </style>
+<link rel="stylesheet" href="/assets/glass.css?v=4">
 </head>
 <body data-page="guides-hub">
 <a class="skip" href="#main">Skip to content</a>
@@ -326,7 +328,7 @@ html{scroll-padding-top:96px}
     <a href="/company-formation/">Company Formation</a>
     <a href="/guides/">Guides</a>
   </div>
-  <a class="btn btn-primary" data-loc="nav" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">Book consultation</a>
+  <a class="btn btn-primary" data-loc="nav" href="/get-started/">Get started</a>
 </nav>
 
 <main id="main">
@@ -388,6 +390,7 @@ html{scroll-padding-top:96px}
           <li><a href="/">Home</a></li>
           <li><a href="/company-formation/">Company Formation</a></li>
           <li><a href="/guides/">Guides</a></li>
+          <li><a href="/get-started/">Get started</a></li>
           <li><a href="/pro/">PRO Support</a></li>
           <li><a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a></li>
         </ul>
@@ -438,5 +441,6 @@ html{scroll-padding-top:96px}
   if (rail) g.to(rail, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 65%", end: "bottom 70%", scrub: .5 } });
 })();
 </script>
+<script src="/assets/getstarted.js?v=1" defer></script>
 </body>
 </html>

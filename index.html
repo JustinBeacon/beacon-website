@@ -3335,6 +3335,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
     <a href="#packages">Packages<small>Mainland and Free Zone packages</small></a>
     <a href="#how">How It Works<small>Five steps to your trade licence</small></a>
     <a href="guides/">Guides<small>Free Zone vs Mainland and setup steps</small></a>
+    <a href="get-started/">Get started<small>Tell us about your business in a minute</small></a>
     <a href="#team">Team<small>Meet the specialists</small></a>
     <a href="#gallery">Gallery &amp; Reviews<small>Life in Dubai and client stories</small></a>
     <a href="#location">FAQ<small>Visit us or ask a quick question</small></a>
@@ -3369,8 +3370,11 @@ html.ldg, html.ldg body { overflow: hidden !important; }
         <span class="lead-edge"><b>Up and running in days:</b> Mainland in 3–5 business days, Free Zone in 5–7, depending on when we receive your documents.</span>
       </p>
       <div class="hero-actions" id="hero-actions">
-        <a class="btn mag-btn" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">
-          Book CEO Consultation <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        <button type="button" class="btn mag-btn" data-get-started data-loc="hero">
+          Get started <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </button>
+        <a class="btn ghost mag-btn" data-loc="hero" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">
+          Book CEO Consultation
         </a>
       </div>
     </div>
@@ -3994,7 +3998,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
       <div class="sf-col">
         <h3>Services</h3>
         <ul>
-          <li><a href="company-formation/">Company Formation</a></li><li><a href="guides/">Guides</a></li><li><a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a></li>
+          <li><a href="company-formation/">Company Formation</a></li><li><a href="guides/">Guides</a></li><li><a href="get-started/">Get started</a></li><li><a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a></li>
           <li><a href="pro/">PRO Support</a></li><li><a href="#services">Accounting &amp; Tax</a></li>
           <li><a href="#services">Intellectual Property</a></li><li><a href="#services">Corporate Banking</a></li>
         </ul>
@@ -10757,5 +10761,16 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
 })();
 </script>
 
+<style id="beacon-hero-get-started">
+/* Hero: "Get started" is the primary button, "Book CEO Consultation" the quiet second one */
+#hero .hero-actions .btn.ghost { background: #fff; color: var(--blue); border: 1px solid var(--line); box-shadow: 0 8px 20px rgba(0, 55, 125, .08); }
+#hero .hero-actions .btn.ghost:hover { border-color: var(--orange); box-shadow: 0 10px 24px rgba(0, 55, 125, .14); }
+@media (max-width: 767px) {
+  #hero .hero-actions { flex-direction: column !important; align-items: flex-end !important; gap: 8px !important; }
+  #hero .hero-actions .btn { width: auto; }
+  #hero .hero-ceo-tag { bottom: 146px !important; }
+}
+</style>
+<script src="/assets/getstarted.js?v=1" defer></script>
 </body>
 </html>
