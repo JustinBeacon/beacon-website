@@ -1,4 +1,4 @@
-/* BEACON "Get started" popup: five one-question screens, then a thank-you.
+/* BEACON "Get started" popup: five questions, then an optional role question, then a thank-you.
    Open it from anywhere with a [data-get-started] element or any link to /get-started/.
    Submissions go to justin@beaconuae.com through Web3Forms. */
 (function () {
@@ -8,19 +8,21 @@
   var BUTTON_TEXT = "Start my UAE company";
 
   var INDUSTRIES = ["Trading & Export", "Consulting & Services", "E-commerce & Retail", "Tech & IT", "Real Estate & Construction", "Food & Hospitality", "Healthcare & Wellness", "Something else"];
-  var DECISION = ["Yes, the decision is mine", "I decide together with partners", "I'm gathering information for someone else"];
   var COMMON = ["United Arab Emirates", "India", "Pakistan", "United Kingdom", "United States", "Russia", "Egypt", "Bangladesh", "Philippines", "Nigeria", "Turkey", "Germany", "France", "Hungary"];
   var COUNTRIES = ("Afghanistan,Albania,Algeria,Andorra,Angola,Antigua and Barbuda,Argentina,Armenia,Australia,Austria,Azerbaijan,Bahamas,Bahrain,Bangladesh,Barbados,Belarus,Belgium,Belize,Benin,Bhutan,Bolivia,Bosnia and Herzegovina,Botswana,Brazil,Brunei,Bulgaria,Burkina Faso,Burundi,Cambodia,Cameroon,Canada,Cape Verde,Central African Republic,Chad,Chile,China,Colombia,Comoros,Congo,Costa Rica,Croatia,Cuba,Cyprus,Czech Republic,Denmark,Djibouti,Dominica,Dominican Republic,DR Congo,Ecuador,Egypt,El Salvador,Equatorial Guinea,Eritrea,Estonia,Eswatini,Ethiopia,Fiji,Finland,France,Gabon,Gambia,Georgia,Germany,Ghana,Greece,Grenada,Guatemala,Guinea,Guinea-Bissau,Guyana,Haiti,Honduras,Hong Kong,Hungary,Iceland,India,Indonesia,Iran,Iraq,Ireland,Israel,Italy,Ivory Coast,Jamaica,Japan,Jordan,Kazakhstan,Kenya,Kiribati,Kosovo,Kuwait,Kyrgyzstan,Laos,Latvia,Lebanon,Lesotho,Liberia,Libya,Liechtenstein,Lithuania,Luxembourg,Madagascar,Malawi,Malaysia,Maldives,Mali,Malta,Marshall Islands,Mauritania,Mauritius,Mexico,Micronesia,Moldova,Monaco,Mongolia,Montenegro,Morocco,Mozambique,Myanmar,Namibia,Nauru,Nepal,Netherlands,New Zealand,Nicaragua,Niger,Nigeria,North Korea,North Macedonia,Norway,Oman,Pakistan,Palau,Palestine,Panama,Papua New Guinea,Paraguay,Peru,Philippines,Poland,Portugal,Qatar,Romania,Russia,Rwanda,Saint Kitts and Nevis,Saint Lucia,Saint Vincent and the Grenadines,Samoa,San Marino,Sao Tome and Principe,Saudi Arabia,Senegal,Serbia,Seychelles,Sierra Leone,Singapore,Slovakia,Slovenia,Solomon Islands,Somalia,South Africa,South Korea,South Sudan,Spain,Sri Lanka,Sudan,Suriname,Sweden,Switzerland,Syria,Taiwan,Tajikistan,Tanzania,Thailand,Timor-Leste,Togo,Tonga,Trinidad and Tobago,Tunisia,Turkey,Turkmenistan,Tuvalu,Uganda,Ukraine,United Arab Emirates,United Kingdom,United States,Uruguay,Uzbekistan,Vanuatu,Vatican City,Venezuela,Vietnam,Yemen,Zambia,Zimbabwe").split(",");
 
   var STEPS = [
-    { id: "industry", q: "What industry are you in?", s: "Pick the closest one.", type: "choice", opts: INDUSTRIES },
-    { id: "country", q: "Which country are you from?", s: "So we plan around your situation from day one.", type: "country" },
-    { id: "who", q: "What should we call you?", s: "Your name and role.", type: "who" },
-    { id: "decision", q: "Are you the main decision maker?", s: "It tells us who to speak with.", type: "choice", opts: DECISION, one: true },
-    { id: "contact", q: "Where should we reach you?", s: "One of our advisors takes it from here.", type: "contact" }
+    { id: "name", q: "What should we call you?", type: "name" },
+    { id: "industry", q: "What industry are you in?", type: "choice", opts: INDUSTRIES },
+    { id: "country", q: "Which country are you from?", type: "country" },
+    { id: "phone", q: "Which number is best to reach you on?", type: "phone" },
+    { id: "email", q: "What is your email?", type: "email" },
+    { id: "designation", q: "What is your role?", type: "designation" }   // dummy question, asked after the lead is sent and not collected
   ];
 
-  var root, panel, qEl, sEl, bodyEl, progEl, countEl, ans = {}, idx = 0, lastFocus = null, built = false, done = false, sending = false;
+
+
+  var root, panel, qEl, sEl, bodyEl, progEl, countEl, ans = {}, idx = 0, lastFocus = null, built = false, done = false, sending = false, leadSent = false;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -28,7 +30,7 @@
 
   function loadCss() {
     if (document.getElementById("gsm-css")) return;
-    var l = document.createElement("link"); l.id = "gsm-css"; l.rel = "stylesheet"; l.href = "/assets/getstarted.css?v=6"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "gsm-css"; l.rel = "stylesheet"; l.href = "/assets/getstarted.css?v=8"; document.head.appendChild(l);
   }
 
   function build() {
@@ -52,6 +54,7 @@
       if (e.target.closest("[data-gsm-close]")) { close(); return; }
       var opt = e.target.closest(".gsm-opt");
       if (opt) { choose(opt); return; }
+      if (e.target.closest("[data-gsm-skip]")) { thanks(); return; }
       if (e.target.closest(".gsm-back")) { go(idx - 1, true); return; }
       var nx = e.target.closest("[data-gsm-next]");
       if (nx) { next(); return; }
@@ -74,7 +77,7 @@
 
   function render(dir) {
     var st = STEPS[idx], h = "";
-    qEl.textContent = st.q; sEl.textContent = st.s;
+    qEl.textContent = st.q; sEl.textContent = "";
     countEl.textContent = "Step " + (idx + 1) + " of " + STEPS.length;
     Array.prototype.forEach.call(progEl.children, function (el, i) { el.classList.toggle("on", i <= idx); });
     if (st.type === "choice") {
@@ -87,12 +90,19 @@
         '<optgroup label="Most common">' + COMMON.map(function (c) { return '<option' + (sel === c ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</optgroup>' +
         '<optgroup label="All countries">' + COUNTRIES.map(function (c) { return '<option' + (sel === c ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</optgroup></select><span class="gsm-msg"></span></div>' +
         '<button type="submit" class="gsm-next">Continue</button>' + backRow() + '</form>';
-    } else if (st.type === "who") {
-      h = '<form novalidate>' + field("name", "Your name", "text", "name", 'maxlength="120"') + field("designation", "Your role, for example Founder or Director", "text", "organization-title", 'maxlength="120"') +
+    } else if (st.type === "name") {
+      h = '<form novalidate>' + field("name", "Your name", "text", "name", 'maxlength="120"') +
         '<button type="submit" class="gsm-next">Continue</button>' + backRow() + '</form>';
-    } else if (st.type === "contact") {
+    } else if (st.type === "phone") {
+      h = '<form novalidate>' + field("phone", "Phone or WhatsApp", "tel", "tel", 'inputmode="tel" maxlength="40" placeholder="+971 50 123 4567"') +
+        '<button type="submit" class="gsm-next">Continue</button>' + backRow() + '</form>';
+    } else if (st.type === "designation") {
+      h = '<form novalidate>' + field("designation", "Your role, for example Founder or Director", "text", "organization-title", 'maxlength="120"') +
+        '<button type="submit" class="gsm-next">Finish</button>' +
+        '<div class="gsm-foot"><button type="button" class="gsm-back" data-gsm-skip>Skip</button></div></form>';
+    } else if (st.type === "email") {
       h = '<form novalidate><input type="checkbox" name="botcheck" class="gsm-trap" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        field("email", "Email", "email", "email", 'inputmode="email" maxlength="160"') + field("phone", "Phone or WhatsApp", "tel", "tel", 'inputmode="tel" maxlength="40" placeholder="+971 50 123 4567"') +
+        field("email", "Email", "email", "email", 'inputmode="email" maxlength="160"') +
         '<button type="submit" class="gsm-next" id="gsm-send"><span>' + esc(BUTTON_TEXT) + '</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>' +
         '<p class="gsm-error" id="gsm-error" role="alert">Something went wrong and your details were not sent. Please message us on <a href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a> or call +971 54 777 5023.</p>' +
         backRow() + '<p class="gsm-note">Straight to our advisors. No spam. See our <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></form>';
@@ -123,6 +133,7 @@
 
   function next() {
     var st = STEPS[idx]; if (st.type === "choice" || sending) return;
+    if (st.type === "designation") { thanks(); return; }   // the role is a dummy question: never sent, never stored
     var form = bodyEl.querySelector("form"), firstBad = null;
     Array.prototype.forEach.call(form.querySelectorAll(".gsm-field"), function (f) {
       var el = f.querySelector("input,select"), m = badField(el);
@@ -130,7 +141,7 @@
       if (m && !firstBad) firstBad = el; else if (!m) ans[el.name] = el.value.trim();
     });
     if (firstBad) { firstBad.focus(); return; }
-    if (st.type === "contact") { submit(form); return; }
+    if (st.type === "email") { submit(form); return; }
     go(idx + 1);
   }
 
@@ -138,19 +149,18 @@
     if (form.botcheck && form.botcheck.checked) return;
     var err = bodyEl.querySelector("#gsm-error"), btn = bodyEl.querySelector("#gsm-send"), label = btn.querySelector("span").textContent;
     err.classList.remove("on");
-    var d = { access_key: KEY, subject: "New BEACON lead: " + ans.name + " (" + ans.industry + ")", from_name: "BEACON website", name: ans.name, designation: ans.designation, email: ans.email, phone: ans.phone, industry: ans.industry, country: ans.country, decision_maker: ans.decision, page: location.href, referrer: document.referrer || "direct", botcheck: "" };
+    var d = { access_key: KEY, subject: "New BEACON lead: " + ans.name + " (" + ans.industry + ")", from_name: "BEACON website", name: ans.name, email: ans.email, phone: ans.phone, industry: ans.industry, country: ans.country, page: location.href, referrer: document.referrer || "direct", botcheck: "" };
     sending = true; btn.disabled = true; btn.querySelector("span").textContent = "Sending...";
     var fail = function () { sending = false; btn.disabled = false; btn.querySelector("span").textContent = label; err.classList.add("on"); };
     if (!KEY || KEY.indexOf("REPLACE") === 0) { fail(); return; }
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return r.ok && j && j.success; }); })
-      .then(function (ok) { if (!ok) { fail(); return; } sending = false; thanks(); })
+      .then(function (ok) { if (!ok) { fail(); return; } sending = false; track("lead_form_submit", { industry: ans.industry, country: ans.country, link_location: "get-started-popup" }); leadSent = true; go(idx + 1); })
       .catch(fail);
   }
 
   function thanks() {
     done = true;
-    track("lead_form_submit", { industry: ans.industry, country: ans.country, decision_maker: ans.decision, link_location: "get-started-popup" });
     Array.prototype.forEach.call(progEl.children, function (el) { el.classList.add("on"); });
     countEl.textContent = "Done";
     var first = (ans.name || "").split(" ")[0];
@@ -161,7 +171,7 @@
   }
 
   function reset() {
-    ans = {}; idx = 0; done = false; sending = false;
+    ans = {}; idx = 0; done = false; sending = false; leadSent = false;
     var hd = root.querySelector("#gsm-hd"); hd.innerHTML = '<h2 class="gsm-q" id="gsm-q" tabindex="-1"></h2><p class="gsm-s" id="gsm-s"></p>';
     qEl = root.querySelector("#gsm-q"); sEl = root.querySelector("#gsm-s");
   }
@@ -180,6 +190,7 @@
 
   function close() {
     if (!root || !root.classList.contains("is-open")) return;
+    if (leadSent) done = true;   // lead already went out: the next open starts fresh
     root.classList.add("is-out"); root.classList.remove("is-in");
     setTimeout(function () {
       root.classList.remove("is-open", "is-out"); root.setAttribute("aria-hidden", "true");
