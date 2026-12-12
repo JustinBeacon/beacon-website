@@ -3,7 +3,7 @@
    Submissions go to justin@beaconuae.com through Web3Forms. */
 (function () {
   "use strict";
-  var KEY = "REPLACE_WITH_WEB3FORMS_KEY";   // Web3Forms access key for justin@beaconuae.com (safe to be public)
+  var KEY = "1695917b-8bd3-4cd7-bb47-bcdc350c26ae";   // Web3Forms access key for justin@beaconuae.com (safe to be public)
   var WA = "https://wa.me/971547775023";
   var BUTTON_TEXT = "Start my UAE company";
 
