@@ -279,6 +279,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var CK="beacon-consent",RG=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:RG});gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});try{var cs=localStorage.getItem(CK);if(cs==="granted"||cs==="denied")gtag("consent","update",{analytics_storage:cs})}catch(e){}
   gtag('js', new Date());
   gtag('config', 'G-7TTWETK0WT');
 </script>
@@ -3858,6 +3859,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
         <span class="loc-guides-label">Read first</span>
         <a href="guides/free-zone-vs-mainland-company-dubai/">Free Zone vs Mainland</a>
         <a href="guides/how-to-set-up-a-company-in-dubai/">How company setup works</a>
+        <a href="guides/cost-of-company-setup-in-dubai/">What decides the cost</a>
         <a class="all" href="guides/">All guides <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
@@ -4015,7 +4017,7 @@ html.ldg, html.ldg body { overflow: hidden !important; }
 
     <div class="sf-legal">
       <span>© <span id="yr"></span> Al Manal BEACON LLC. All rights reserved.</span>
-      <span class="sf-legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span>
+      <span class="sf-legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="sitemap/">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -10779,6 +10781,7 @@ html.lite *, html.lite *::before, html.lite *::after { -webkit-backdrop-filter: 
   #hero .hero-ceo-tag { bottom: 146px !important; }
 }
 </style>
+<script src="/assets/consent.js?v=1" defer></script>
 <script src="/assets/getstarted.js?v=7" defer></script>
 </body>
 </html>

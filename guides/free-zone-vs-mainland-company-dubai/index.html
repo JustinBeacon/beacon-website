@@ -132,7 +132,7 @@
 </script>
 <script>
 /* Google Analytics 4 (same property as the main site) */
-(function(){var GA_ID="G-7TTWETK0WT";if(!GA_ID)return;var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID)})();
+(function(){var GA_ID="G-7TTWETK0WT";if(!GA_ID)return;var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};var CK="beacon-consent",RG=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",region:RG});gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});try{var cs=localStorage.getItem(CK);if(cs==="granted"||cs==="denied")gtag("consent","update",{analytics_storage:cs})}catch(e){}gtag("js",new Date());gtag("config",GA_ID)})();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -325,6 +325,15 @@ html{scroll-padding-top:96px}
 .related a:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.related a:hover{box-shadow:0 0 0 2px var(--blue)}}
 
+/* html sitemap */
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sm section{background:#fff;border-radius:28px;padding:clamp(24px,3vw,34px);box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,48,111,.07)}
+.sm h2{font-size:1.25rem;font-weight:800;color:var(--ink);margin-bottom:14px}
+.sm ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sm a{color:var(--blue);font-weight:700;text-underline-offset:3px}
+.sm small{display:block;color:var(--muted);font-weight:500;font-size:.88rem;margin-top:2px}
+@media (max-width:760px){.sm{grid-template-columns:1fr}}
+
 /* hub */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
 .gcard{display:flex;flex-direction:column;background:#fff;border-radius:30px;padding:clamp(26px,3.4vw,38px);text-decoration:none;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(0,48,111,.08);transition:transform 220ms var(--ease),box-shadow 220ms var(--ease)}
@@ -491,7 +500,7 @@ html{scroll-padding-top:96px}
   <details><summary>Can a Free Zone company sell to customers on the mainland?</summary><div class="ans"><p>Free zone companies generally operate inside their zone and internationally. Selling directly to customers across the mainland usually needs an additional licence or a local distributor, and the rules depend on the free zone and your business activity. We confirm what applies to you before you choose.</p></div></details>
   <details><summary>Which is faster to set up, Free Zone or Mainland?</summary><div class="ans"><p>Mainland setups take 3 to 5 business days and Free Zone setups take 5 to 7 business days, depending on when we receive your documents. We confirm the exact timeline for your case at your consultation.</p></div></details>
   <details><summary>Which pays less tax, a Free Zone or a Mainland company?</summary><div class="ans"><p>The UAE has a federal corporate tax of 9% on taxable profits above AED 375,000, with 0% below that threshold. Certain free zone companies may qualify for a 0% rate on qualifying income, and 5% VAT applies where registration is required. Rules are updated from time to time, so our tax team confirms the current position for your structure.</p></div></details>
-  <details><summary>Which is cheaper?</summary><div class="ans"><p>There is no single answer. Cost depends on your business activity, the number of visas you need, your office requirements and the jurisdiction you choose. We compare both routes for your business at your consultation.</p></div></details>
+  <details><summary>Which is cheaper?</summary><div class="ans"><p>There is no single answer. Cost depends on your business activity, the number of visas you need, your office requirements and the jurisdiction you choose. We compare both routes for your business at your consultation. See <a href="/guides/cost-of-company-setup-in-dubai/">what decides the cost of company setup</a>.</p></div></details>
 </div>
       </section>
 
@@ -511,6 +520,7 @@ html{scroll-padding-top:96px}
       <div class="related">
         <a href="/company-formation/">Company Formation</a>
         <a href="/guides/how-to-set-up-a-company-in-dubai/">How to set up a company in Dubai</a>
+        <a href="/guides/cost-of-company-setup-in-dubai/">What decides the cost</a>
         <a href="/pro/">PRO Support</a>
         <a href="https://goldenvisa4u.com/" target="_blank" rel="noopener">Golden Visa &amp; Residency</a>
       </div>
@@ -549,7 +559,7 @@ html{scroll-padding-top:96px}
     </div>
     <div class="legal">
       <span>© 2026 Al Manal BEACON LLC. All rights reserved.</span>
-      <span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></span>
+      <span><a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a> · <a href="/sitemap/">Sitemap</a></span>
     </div>
   </div>
 </footer>
@@ -592,6 +602,7 @@ html{scroll-padding-top:96px}
   if (rail) g.to(rail, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".steps", start: "top 65%", end: "bottom 70%", scrub: .5 } });
 })();
 </script>
+<script src="/assets/consent.js?v=1" defer></script>
 <script src="/assets/getstarted.js?v=7" defer></script>
 </body>
 </html>
