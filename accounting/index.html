@@ -743,6 +743,21 @@ html{scroll-padding-top:96px}
 @keyframes tick{0%,4%{background:transparent}10%,80%{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23cf4b06' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}90%,100%{background:transparent}}
 @media (max-width:760px){.how-card{position:relative;top:auto;grid-template-columns:1fr;min-height:0;margin-bottom:18px}.hc-art{min-height:170px}}
 @media (prefers-reduced-motion:reduce){.mock-chips span,.mock-ptr,.mock-pkg,.mock-list li::before{animation:none}.mock-list li::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23cf4b06' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}}
+
+/* glass finish on the coloured cards, over soft colour washes so the blur has something to show */
+#included,#packages,#contact{background-image:radial-gradient(60% 75% at 12% 22%,rgba(255,117,31,.20),transparent 72%),radial-gradient(55% 70% at 90% 78%,rgba(0,74,173,.20),transparent 72%)}
+.suite li,.pkg,.pick-card{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.42)}
+.suite li{background:linear-gradient(120deg,rgba(255,255,255,.26),transparent 42%),radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.26),transparent 65%),linear-gradient(155deg,rgba(234,104,22,.95),rgba(196,70,6,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),0 18px 40px rgba(207,75,6,.30)}
+.pkg{background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 42%),radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.20),transparent 65%),linear-gradient(160deg,rgba(18,100,214,.90),rgba(0,52,128,.84));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),0 18px 44px rgba(0,48,111,.32)}
+.pkg.is-fit{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 3px var(--orange),0 28px 60px rgba(255,117,31,.38)}
+.pick-card{background:linear-gradient(120deg,rgba(255,255,255,.26),transparent 42%),radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.24),transparent 65%),linear-gradient(155deg,rgba(234,104,22,.95),rgba(196,70,6,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 60px rgba(207,75,6,.34)}
+.chip{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px rgba(120,40,0,.18)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:rgba(255,255,255,.96)}}
+.how-card{border:1px solid rgba(255,255,255,.4)}
+.hc-1{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 24px 60px rgba(0,36,96,.24)}
+.hc-3{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 60px rgba(207,75,6,.28)}
+.hc-2{border-color:rgba(0,74,173,.14)}
+.mock-chips span,.mock-list li{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 </style>
 <link rel="stylesheet" href="/assets/glass.css?v=4">
 </head>
