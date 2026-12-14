@@ -666,25 +666,6 @@ html{scroll-padding-top:96px}
 }
 @media (prefers-reduced-motion:reduce){.stick,.pkg,.suite li,.member,.member img{transition:none}}
 
-.acc-sec{isolation:isolate;overflow:clip}
-.acc-sec>.wrap{position:relative;z-index:1}
-.fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
-.fx i{position:absolute;display:block;color:rgba(0,74,173,.17);will-change:transform}
-.fx i svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.b-t .fx i{color:rgba(0,74,173,.22)}
-.b-d .fx i{color:rgba(255,255,255,.24)}
-.fx i:nth-child(1){left:3%;top:9%;width:86px;height:86px;animation:fl1 15s ease-in-out infinite alternate}
-.fx i:nth-child(2){right:4%;bottom:12%;width:84px;height:84px;animation:fl2 18s ease-in-out infinite alternate}
-.fx i:nth-child(3){left:5%;bottom:20%;width:64px;height:64px;animation:fl3 13s ease-in-out infinite alternate}
-.fx i:nth-child(4){right:6%;bottom:14%;width:92px;height:92px;animation:fl1 19s ease-in-out infinite alternate-reverse}
-.fx i:nth-child(5){right:22%;top:5%;width:52px;height:52px;animation:fl3 16s ease-in-out infinite alternate-reverse}
-.b-d .fx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;animation:fxg 30s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
-@keyframes fl1{from{transform:translate3d(0,0,0) rotate(-6deg)}to{transform:translate3d(18px,-34px,0) rotate(7deg)}}
-@keyframes fl2{from{transform:translate3d(0,0,0) rotate(5deg)}to{transform:translate3d(-22px,30px,0) rotate(-8deg)}}
-@keyframes fl3{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(26px,22px,0) rotate(10deg)}}
-@keyframes fxg{to{background-position:56px 56px,56px 56px}}
-@media (max-width:900px){.fx i{opacity:.7;width:56px!important;height:56px!important}}
-@media (prefers-reduced-motion:reduce){.fx i,.b-d .fx::after{animation:none}}
 .pkg .per{display:block;margin:2px 0 0}
 .acc-sec{--ov:0px;border-radius:0;background:transparent}.acc-sec.b-w{--card:#fff;background:transparent}
 .acc-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -700,9 +681,68 @@ html{scroll-padding-top:96px}
 .chip svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
 .chip:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){.chip:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--blue),0 10px 24px rgba(0,74,173,.14);transform:translateY(-2px)}.chip:hover svg{transform:translateX(4px)}}
-.pick-card .note{margin-top:16px;font-size:.8rem;color:var(--muted);font-weight:500}
+.pick-card .pnote{margin-top:16px;font-size:.8rem;color:var(--muted);font-weight:500}
 @media (max-width:900px){.acc-contact{grid-template-columns:1fr}}
 @media (max-width:420px){.chips{grid-template-columns:1fr}}
+
+/* orange compliance cards */
+.suite li{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.22),transparent 65%),linear-gradient(155deg,#ee6a14,#cf4b06);box-shadow:0 14px 34px rgba(207,75,6,.28)}
+.suite b{color:#fff}
+.suite span{color:rgba(255,255,255,.95)}
+.suite li::after{background:#fff}
+@media (hover:hover) and (pointer:fine){.suite li:hover{box-shadow:0 24px 50px rgba(207,75,6,.4)}}
+/* blue price cards */
+.pkg{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.14),transparent 65%),linear-gradient(160deg,#0a56c4,#003a8c);box-shadow:0 16px 40px rgba(0,48,111,.3)}
+.pkg h3{color:#fff}
+.pkg .amt{color:#fff}
+.pkg .amt small{color:rgba(255,255,255,.82)}
+.pkg ul{border-top-color:rgba(255,255,255,.24)}
+.pkg li{color:rgba(255,255,255,.92)}
+.pkg li:first-child{color:#fff}
+.pkg.is-fit{box-shadow:0 0 0 3px var(--orange),0 28px 60px rgba(255,117,31,.38)}
+/* orange "tell us your monthly transactions" box */
+.pick-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.2),transparent 65%),linear-gradient(155deg,#ee6a14,#cf4b06);box-shadow:0 24px 60px rgba(207,75,6,.36)}
+.pick-card h3{color:#fff}
+.chip{background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(120,40,0,.18)}
+.chip small{color:var(--muted)}
+.chip svg{stroke:#cf4b06}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:#fff;box-shadow:0 14px 30px rgba(120,40,0,.3);transform:translateY(-3px)}}
+.pick-card .pnote{color:rgba(255,255,255,.94)}
+.pick-card .pnote a{color:#fff}
+/* how it works: stacked story cards with small looping scenes */
+.how{margin-top:34px}
+.how-card{position:sticky;top:calc(92px + var(--i) * 26px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px);min-height:min(340px,60svh);margin-bottom:26px;padding:clamp(26px,4vw,52px);border-radius:36px;box-shadow:0 24px 60px rgba(0,36,96,.22)}
+.how-card:last-child{margin-bottom:0}
+.hc-1{background:linear-gradient(155deg,#003a8c,#0a56c4);color:#fff}
+.hc-2{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(0,74,173,.14),0 24px 60px rgba(0,36,96,.16)}
+.hc-3{background:linear-gradient(155deg,#ee6a14,#cf4b06);color:#fff}
+.how-card h3{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.how-card p{margin-top:14px;font-size:1.05rem;font-weight:500;max-width:34ch;color:inherit;opacity:.92}
+.hc-2 p{color:var(--muted);opacity:1}
+.hc-art{position:relative;display:grid;place-items:center;min-height:200px}
+.mock-chips{position:relative;display:grid;gap:12px;width:min(300px,100%)}
+.mock-chips span{display:block;padding:15px 20px;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);color:#fff;font-weight:700;animation:pickc 9s ease-in-out infinite}
+.mock-chips span:nth-child(2){animation-delay:3s}
+.mock-chips span:nth-child(3){animation-delay:6s}
+.mock-ptr{position:absolute;right:14px;top:30px;width:34px;height:34px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));animation:ptr 9s ease-in-out infinite}
+@keyframes pickc{0%{background:rgba(255,255,255,.14);color:#fff;transform:none}3%,22%{background:#fff;color:#003a8c;transform:scale(1.05)}28%,100%{background:rgba(255,255,255,.14);color:#fff;transform:none}}
+@keyframes ptr{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(64px)}66%,94%{transform:translateY(128px)}100%{transform:translateY(0)}}
+.mock-pkg{width:min(250px,100%);padding:26px 24px;border-radius:26px;background:linear-gradient(160deg,#0a56c4,#003a8c);color:#fff;box-shadow:0 0 0 3px var(--orange),0 26px 54px rgba(0,74,173,.34);animation:lift 4.5s ease-in-out infinite}
+.mock-pkg small{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--orange);font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mock-pkg b{display:block;margin:14px 0 2px;font-size:1.5rem;font-weight:800}
+.mock-pkg em{display:block;font-style:normal;font-weight:700;opacity:.88}
+.mock-pkg i{display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:14px}
+.mock-pkg i+i{width:70%;margin-top:8px}
+@keyframes lift{0%,100%{transform:translateY(8px)}50%{transform:translateY(-10px)}}
+.mock-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;width:min(330px,100%)}
+.mock-list li{display:flex;align-items:center;gap:14px;padding:13px 18px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.98rem}
+.mock-list li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff;background:transparent;animation:tick 7s ease-in-out infinite}
+.mock-list li:nth-child(2)::before{animation-delay:1.2s}
+.mock-list li:nth-child(3)::before{animation-delay:2.4s}
+.mock-list li:nth-child(4)::before{animation-delay:3.6s}
+@keyframes tick{0%,4%{background:transparent}10%,80%{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23cf4b06' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}90%,100%{background:transparent}}
+@media (max-width:760px){.how-card{position:relative;top:auto;grid-template-columns:1fr;min-height:0;margin-bottom:18px}.hc-art{min-height:170px}}
+@media (prefers-reduced-motion:reduce){.mock-chips span,.mock-ptr,.mock-pkg,.mock-list li::before{animation:none}.mock-list li::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23cf4b06' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}}
 </style>
 <link rel="stylesheet" href="/assets/glass.css?v=4">
 </head>
@@ -780,39 +820,22 @@ html{scroll-padding-top:96px}
     </div></section>
 
     <section class="acc-sec b-w" id="how" aria-labelledby="h-how"><div class="wrap">
-      <div class="acc-split">
       <div class="acc-head" data-reveal>
-        <h2 id="h-how">From first call to filed return, in three steps</h2>
+        <h2 id="h-how">From first tap to filed return</h2>
       </div>
-      <figure class="acc-ph" style="--r:2deg"><img src="/assets/accounting/g-8.jpg" alt="BEACON team members meeting a client at a round table" width="280" height="340" loading="lazy" decoding="async"></figure>
-      </div>
-      <div class="steps" style="margin-top:30px">
-        <ol class="steplist">
-          <li class="step" data-reveal>
-            <span class="dot" aria-hidden="true">1</span>
-            <div class="card">
-              <h3>Answer a few taps</h3>
-              <p>Tell us your monthly transactions.</p>
-              
-            </div>
-          </li>
-          <li class="step" data-reveal>
-            <span class="dot" aria-hidden="true">2</span>
-            <div class="card">
-              <h3>Confirm your package</h3>
-              <p>We name the package that fits and confirm it before you commit.</p>
-              
-            </div>
-          </li>
-          <li class="step" data-reveal>
-            <span class="dot" aria-hidden="true">3</span>
-            <div class="card">
-              <h3>We keep your books and file your tax</h3>
-              <p>Accounting, filing, submission and financial reports are in every package.</p>
-              
-            </div>
-          </li>
-        </ol>
+      <div class="how">
+        <article class="how-card hc-1" style="--i:0" data-reveal>
+          <div><h3>Tap your range</h3><p>Tell us your monthly transactions.</p></div>
+          <div class="hc-art" aria-hidden="true"><div class="mock-chips"><span>Up to 50</span><span>51 to 150</span><span>151 to 350</span><svg class="mock-ptr" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z" fill="#fff" stroke="#003a8c" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+        </article>
+        <article class="how-card hc-2" style="--i:1" data-reveal>
+          <div><h3>We name your package</h3><p>It fits your volume, and we confirm it with you before you commit.</p></div>
+          <div class="hc-art" aria-hidden="true"><div class="mock-pkg"><small>Best fit</small><b>Growth</b><em>$4,000 a year</em><i></i><i></i></div></div>
+        </article>
+        <article class="how-card hc-3" style="--i:2" data-reveal>
+          <div><h3>We keep your books and file your tax</h3><p>Accounting, filing, submission and financial reports are in every package.</p></div>
+          <div class="hc-art" aria-hidden="true"><ul class="mock-list"><li>Corporate tax accounting</li><li>Corporate tax filing</li><li>Corporate tax submission</li><li>Financial reports</li></ul></div>
+        </article>
       </div>
     </div></section>
 
@@ -909,7 +932,7 @@ html{scroll-padding-top:96px}
             <button type="button" class="chip" data-tx="501 or more"><span>501 or more<small>Enterprise</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <button type="button" class="chip" data-tx="Not sure yet"><span>Not sure yet<small>We will help you work it out</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
-          <p class="note">Your details go straight to our accounting team. <a href="/privacy.html">Privacy policy</a></p>
+          <p class="pnote">Your details go straight to our accounting team. <a href="/privacy.html">Privacy policy</a></p>
         </div>
       </div>
       
@@ -1042,21 +1065,6 @@ window.BEACON_GS = {
       c.addEventListener("mouseleave", function(){ rx(0); ry(0); });
     });
   }
-  /* section backgrounds: floating accounting icons, decorative only */
-  var ICONS = [
-    '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>',
-    '<svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
-    '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
-    '<svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg>',
-    '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M19 5L5 19"/></svg>',
-    '<svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 14l2 2 4-4"/></svg>',
-    '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
-  ];
-  [].forEach.call(document.querySelectorAll(".acc-sec"), function(sec, n){
-    var d = document.createElement("div"); d.className = "fx"; d.setAttribute("aria-hidden", "true");
-    d.innerHTML = [0, 1].map(function(k){ return "<i>" + ICONS[(n * 2 + k * 3) % ICONS.length] + "</i>"; }).join("");
-    sec.insertBefore(d, sec.firstChild);
-  });
   /* tap a transactions range -> the same click-through popup as the homepage, starting after that answer */
   [].forEach.call(document.querySelectorAll(".chip"), function(c){
     c.addEventListener("click", function(){
