@@ -22,6 +22,11 @@
 
 
 
+  /* a page can set window.BEACON_GS = { steps, button, subject(ans), from, loc, afterPreset } before this loads */
+  var CFG = window.BEACON_GS || {};
+  if (CFG.steps) STEPS = CFG.steps;
+  if (CFG.button) BUTTON_TEXT = CFG.button;
+
   var root, panel, qEl, sEl, bodyEl, progEl, countEl, ans = {}, idx = 0, lastFocus = null, built = false, done = false, sending = false, leadSent = false;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -115,7 +120,7 @@
   }
   function backRow() { return idx ? '<div class="gsm-foot"><button type="button" class="gsm-back"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back</button></div>' : ""; }
 
-  function go(i, back) { if (i < 0) return; idx = i; render(back ? "back" : "fwd"); }
+  function go(i, back) { if (i < 0) return; if (i >= STEPS.length) { thanks(); return; } idx = i; render(back ? "back" : "fwd"); }
 
   function choose(btn) {
     var st = STEPS[idx]; ans[st.id] = btn.getAttribute("data-v");
@@ -150,12 +155,13 @@
     var err = bodyEl.querySelector("#gsm-error"), btn = bodyEl.querySelector("#gsm-send"), label = btn.querySelector("span").textContent;
     err.classList.remove("on");
     var d = { access_key: KEY, subject: "New BEACON lead: " + ans.name + " (" + ans.industry + ")", from_name: "BEACON website", name: ans.name, email: ans.email, phone: ans.phone, industry: ans.industry, country: ans.country, page: location.href, referrer: document.referrer || "direct", botcheck: "" };
+    if (CFG.subject) { d.subject = CFG.subject(ans); if (CFG.from) d.from_name = CFG.from; Object.keys(ans).forEach(function (k) { if (!(k in d) && k !== "designation") d[k] = ans[k]; }); }
     sending = true; btn.disabled = true; btn.querySelector("span").textContent = "Sending...";
     var fail = function () { sending = false; btn.disabled = false; btn.querySelector("span").textContent = label; err.classList.add("on"); };
     if (!KEY || KEY.indexOf("REPLACE") === 0) { fail(); return; }
     fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d) })
       .then(function (r) { return r.json().then(function (j) { return r.ok && j && j.success; }); })
-      .then(function (ok) { if (!ok) { fail(); return; } sending = false; track("lead_form_submit", { industry: ans.industry, country: ans.country, link_location: "get-started-popup" }); leadSent = true; go(idx + 1); })
+      .then(function (ok) { if (!ok) { fail(); return; } sending = false; track("lead_form_submit", { industry: ans.industry, country: ans.country, link_location: CFG.loc || "get-started-popup" }); leadSent = true; go(idx + 1); })
       .catch(fail);
   }
 
@@ -176,9 +182,10 @@
     qEl = root.querySelector("#gsm-q"); sEl = root.querySelector("#gsm-s");
   }
 
-  function open(opener, where) {
+  function open(opener, where, preset) {
     build();
     if (done) reset();
+    if (preset) { reset(); Object.keys(preset).forEach(function (k) { ans[k] = preset[k]; }); idx = CFG.afterPreset || 0; }
     lastFocus = opener || document.activeElement;
     var sw = window.innerWidth - document.documentElement.clientWidth;
     document.documentElement.classList.add("gsm-lock"); if (sw > 0) document.documentElement.style.paddingRight = sw + "px";

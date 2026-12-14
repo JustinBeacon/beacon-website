@@ -509,7 +509,7 @@ html{scroll-padding-top:96px}
 .acc-hero-wa{margin-top:18px;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.78)}
 .acc-hero-wa a{color:#fff;font-weight:700;text-underline-offset:4px}
 .acc-stage{position:relative;align-self:stretch;min-height:520px;order:-1}
-.acc-kinga{position:absolute;z-index:2;left:-3%;bottom:-48px;height:min(86svh,840px);width:auto;max-width:none;filter:drop-shadow(0 30px 50px rgba(0,16,52,.55));will-change:transform}
+.acc-kinga{position:absolute;z-index:2;left:-3%;bottom:-70px;height:min(88svh,860px);width:auto;max-width:none;filter:drop-shadow(0 30px 50px rgba(0,16,52,.55));will-change:transform}
 @media (min-width:901px) and (max-aspect-ratio:3/2){.acc-kinga{height:70svh;left:-7%}.acc-hero .lede{max-width:38ch}}
 @media (max-width:900px){
   .acc-hero{align-items:flex-start}
@@ -586,14 +586,14 @@ html{scroll-padding-top:96px}
 @media (max-width:1100px){.suite{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.suite{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.suite{grid-template-columns:1fr}}
-.suite li{position:relative;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.13),transparent 65%),var(--card,#fff);border-radius:26px;padding:26px 24px 24px;box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(0,48,111,.06);transition:transform .35s var(--ease),box-shadow .35s var(--ease);overflow:hidden}
-.suite li::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);transition:width .5s var(--ease)}
+.suite li{position:relative;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),var(--card,#fff);border-radius:26px;padding:26px 24px 24px;box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(0,48,111,.06);transition:transform .35s var(--ease),box-shadow .35s var(--ease);overflow:hidden}
+.suite li::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--blue);transition:width .5s var(--ease)}
 @media (hover:hover) and (pointer:fine){.suite li:hover{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--blue),0 24px 50px rgba(0,48,111,.16)}.suite li:hover::after{width:100%}}
 .suite b{display:block;font-size:1.06rem;color:var(--ink);margin:0 0 8px}
 .suite span{font-size:.92rem;color:var(--muted);font-weight:500;line-height:1.55}
 
 /* package finder + toggle */
-.finder{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:30px;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.13),transparent 65%),var(--card,#fff);border-radius:32px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--line),0 18px 46px rgba(0,48,111,.08)}
+.finder{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:30px;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),var(--card,#fff);border-radius:32px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px var(--line),0 18px 46px rgba(0,48,111,.08)}
 .finder label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:1rem;font-weight:700;color:var(--ink)}
 .finder output{font-size:1.6rem;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
 .finder input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;margin:22px 0 8px;border-radius:999px;background:linear-gradient(90deg,var(--orange) var(--p,25%),#dbe6f7 var(--p,25%));outline-offset:6px;cursor:pointer}
@@ -612,7 +612,7 @@ html{scroll-padding-top:96px}
 @media (max-width:1040px){.pkgs{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.pkgs{grid-template-columns:1fr 1fr}}
 @media (max-width:460px){.pkgs{grid-template-columns:1fr}}
-.pkg{position:relative;display:flex;flex-direction:column;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.13),transparent 65%),var(--card,#fff);border-radius:28px;padding:28px 22px;box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,48,111,.07);border-top:4px solid var(--orange);transition:transform .35s var(--ease),box-shadow .35s var(--ease);transform-style:preserve-3d}
+.pkg{position:relative;display:flex;flex-direction:column;background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),var(--card,#fff);border-radius:28px;padding:28px 22px;box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,48,111,.07);border-top:4px solid var(--orange);transition:transform .35s var(--ease),box-shadow .35s var(--ease);transform-style:preserve-3d}
 .pkg.is-fit{box-shadow:0 0 0 2.5px var(--orange),0 28px 60px rgba(255,117,31,.28);transform:translateY(-10px)}
 .pkg.is-fit::before{content:"Best fit";position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--orange);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .pkg h3{font-size:1.02rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
@@ -626,7 +626,7 @@ html{scroll-padding-top:96px}
 
 /* corporate tax */
 .tax2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
-.tx-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.14),transparent 65%),#fff;border-radius:32px;padding:clamp(26px,3.4vw,44px);box-shadow:0 24px 60px rgba(0,16,52,.28)}
+.tx-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),#fff;border-radius:32px;padding:clamp(26px,3.4vw,44px);box-shadow:0 24px 60px rgba(0,16,52,.28)}
 .tx-card .n{font-size:clamp(3.4rem,8vw,6rem);font-weight:800;line-height:1;color:var(--blue);letter-spacing:-.04em}
 .tx-card.o .n{color:var(--orange-text)}
 .tx-card p{margin-top:12px;font-size:1.02rem;color:var(--muted);font-weight:500;line-height:1.5}
@@ -634,7 +634,7 @@ html{scroll-padding-top:96px}
 
 /* team */
 .acc-team2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.member{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.13),transparent 65%),var(--card,#fff);border-radius:34px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 46px rgba(0,48,111,.08);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.member{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),var(--card,#fff);border-radius:34px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 46px rgba(0,48,111,.08);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 @media (hover:hover) and (pointer:fine){.member:hover{transform:translateY(-6px);box-shadow:0 0 0 1.5px var(--blue),0 30px 60px rgba(0,48,111,.18)}}
 .member .ph{overflow:hidden}
 .member img{display:block;width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 18%;transition:transform .8s var(--ease)}
@@ -647,7 +647,7 @@ html{scroll-padding-top:96px}
 
 /* visit */
 .visit{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-top:30px}
-.visit-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(255,117,31,.13),transparent 65%),var(--card,#fff);border-radius:30px;padding:clamp(24px,3vw,34px);box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,48,111,.07);display:grid;gap:16px;align-content:start}
+.visit-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.10),transparent 65%),var(--card,#fff);border-radius:30px;padding:clamp(24px,3vw,34px);box-shadow:0 0 0 1px var(--line),0 14px 36px rgba(0,48,111,.07);display:grid;gap:16px;align-content:start}
 .visit-card h3{font-size:1.1rem;font-weight:800;color:var(--ink)}
 .visit-card p,.visit-card a{font-size:.98rem;font-weight:500;color:var(--muted);line-height:1.55}
 .visit-card a{color:var(--blue);font-weight:700;text-underline-offset:3px}
@@ -663,6 +663,43 @@ html{scroll-padding-top:96px}
   footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){.stick,.pkg,.suite li,.member,.member img{transition:none}}
+
+.acc-sec{isolation:isolate;overflow:clip}
+.acc-sec>.wrap{position:relative;z-index:1}
+.fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.fx i{position:absolute;display:block;color:rgba(0,74,173,.17);will-change:transform}
+.fx i svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.b-t .fx i{color:rgba(0,74,173,.22)}
+.b-d .fx i{color:rgba(255,255,255,.24)}
+.fx i:nth-child(1){left:3%;top:9%;width:86px;height:86px;animation:fl1 15s ease-in-out infinite alternate}
+.fx i:nth-child(2){right:4%;top:15%;width:70px;height:70px;animation:fl2 18s ease-in-out infinite alternate}
+.fx i:nth-child(3){left:5%;bottom:20%;width:64px;height:64px;animation:fl3 13s ease-in-out infinite alternate}
+.fx i:nth-child(4){right:6%;bottom:14%;width:92px;height:92px;animation:fl1 19s ease-in-out infinite alternate-reverse}
+.fx i:nth-child(5){right:22%;top:5%;width:52px;height:52px;animation:fl3 16s ease-in-out infinite alternate-reverse}
+.b-d .fx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;animation:fxg 30s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 75%)}
+@keyframes fl1{from{transform:translate3d(0,0,0) rotate(-6deg)}to{transform:translate3d(18px,-34px,0) rotate(7deg)}}
+@keyframes fl2{from{transform:translate3d(0,0,0) rotate(5deg)}to{transform:translate3d(-22px,30px,0) rotate(-8deg)}}
+@keyframes fl3{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(26px,22px,0) rotate(10deg)}}
+@keyframes fxg{to{background-position:56px 56px,56px 56px}}
+@media (max-width:900px){.fx i:nth-child(n+4){display:none}.fx i{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.fx i,.b-d .fx::after{animation:none}}
+.pkg .per{display:block;margin:2px 0 0}
+.acc-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.acc-contact h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.08;font-weight:800;letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
+.acc-contact .cp{margin-top:14px;font-size:1.06rem;color:var(--muted);font-weight:500;max-width:46ch}
+.acc-contact .cbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.pick-card{background:radial-gradient(340px circle at var(--mx,-400px) var(--my,-400px),rgba(0,74,173,.08),transparent 65%),#fff;border-radius:30px;padding:clamp(22px,3vw,36px);box-shadow:0 0 0 1px rgba(0,74,173,.12),0 24px 60px rgba(0,48,111,.16)}
+.pick-card h3{font-size:1.3rem;font-weight:800;color:var(--ink);margin-bottom:6px}
+.pick-card .sub{font-size:.95rem;color:var(--muted);font-weight:500;margin-bottom:18px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:14px 18px;border:0;border-radius:18px;background:#f4f8ff;color:var(--ink);font:700 1rem/1.2 Montserrat,system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(0,74,173,.16);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.chip small{display:block;font-size:.74rem;font-weight:600;color:var(--muted);margin-top:3px}
+.chip svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+.chip:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--blue),0 10px 24px rgba(0,74,173,.14);transform:translateY(-2px)}.chip:hover svg{transform:translateX(4px)}}
+.pick-card .note{margin-top:16px;font-size:.8rem;color:var(--muted);font-weight:500}
+@media (max-width:900px){.acc-contact{grid-template-columns:1fr}}
+@media (max-width:420px){.chips{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/assets/glass.css?v=4">
 </head>
@@ -744,7 +781,7 @@ html{scroll-padding-top:96px}
         <button type="button" data-bill="y" aria-pressed="true">Pay yearly</button>
         <button type="button" data-bill="m" aria-pressed="false">Pay monthly</button>
       </div>
-      <div class="pkgs"><article class="pkg" data-i="0" data-cap="50" data-reveal><h3>Start Up</h3><p class="amt"><span class="num" data-y="2000" data-m="200">$2,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$200 a month</span></p><ul><li>Up to 50 transactions a month</li><li>Software +$200 a year</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="1" data-cap="150" data-reveal><h3>Growth</h3><p class="amt"><span class="num" data-y="4000" data-m="450">$4,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$450 a month</span></p><ul><li>Up to 150 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="2" data-cap="350" data-reveal><h3>Elite</h3><p class="amt"><span class="num" data-y="8000" data-m="850">$8,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$850 a month</span></p><ul><li>Up to 350 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="3" data-cap="500" data-reveal><h3>Premium</h3><p class="amt"><span class="num" data-y="13000" data-m="1300">$13,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$1,300 a month</span></p><ul><li>Up to 500 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="4" data-cap="9999" data-reveal><h3>Enterprise</h3><p class="amt"><span class="num" data-y="18000" data-m="1800">$18,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$1,800 a month</span></p><ul><li>501 or more transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article></div>
+      <div class="pkgs"><article class="pkg" data-i="0" data-cap="50" data-reveal><h3>Start Up</h3><p class="amt"><span class="amt-n" data-y="2000" data-m="200">$2,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$200 a month</span></p><ul><li>Up to 50 transactions a month</li><li>Software +$200 a year</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="1" data-cap="150" data-reveal><h3>Growth</h3><p class="amt"><span class="amt-n" data-y="4000" data-m="450">$4,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$450 a month</span></p><ul><li>Up to 150 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="2" data-cap="350" data-reveal><h3>Elite</h3><p class="amt"><span class="amt-n" data-y="8000" data-m="850">$8,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$850 a month</span></p><ul><li>Up to 350 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="3" data-cap="500" data-reveal><h3>Premium</h3><p class="amt"><span class="amt-n" data-y="13000" data-m="1300">$13,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$1,300 a month</span></p><ul><li>Up to 500 transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article><article class="pkg" data-i="4" data-cap="9999" data-reveal><h3>Enterprise</h3><p class="amt"><span class="amt-n" data-y="18000" data-m="1800">$18,000</span><small class="per">a year</small></p><p class="mo">or <span class="alt">$1,800 a month</span></p><ul><li>501 or more transactions a month</li><li>Software included</li><li>Core compliance suite</li></ul></article></div>
       <p class="acc-note" data-reveal>Prices are in US dollars. We confirm your package with you at the consultation, before you commit.</p>
       <div class="acc-cta-row" data-reveal>
         <a class="btn btn-orange" data-loc="packages" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">Book CEO Consultation</a>
@@ -866,18 +903,31 @@ html{scroll-padding-top:96px}
     </div></section>
 
     <section class="acc-sec b-t" id="contact" aria-labelledby="cta-h"><div class="wrap">
-      <div class="cta" data-reveal>
+      <div class="acc-contact" data-reveal>
         <div>
           <h2 id="cta-h">Tell us your monthly transactions. We will name the package.</h2>
-          <p>Book a consultation with our CEO, or tell us about your business in a minute.</p>
-          <p class="cta-alt">Prefer a chat? <a data-loc="cta" href="https://wa.me/971547775023?text=Hello%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20your%20accounting%20services." target="_blank" rel="noopener">Message us on WhatsApp &rarr;</a></p>
+          <p class="cp">Send your details and our accounting team will get back to you. Or book a call with our CEO.</p>
+          <div class="cbtns">
+            <a class="btn btn-orange" data-loc="cta" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">Book CEO Consultation</a>
+            <a class="btn btn-line" data-loc="cta" href="https://wa.me/971547775023?text=Hello%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20your%20accounting%20services." target="_blank" rel="noopener">Message us on WhatsApp</a>
+          </div>
         </div>
-        <div class="btns">
-          <a class="btn btn-orange" data-loc="cta" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">Book CEO Consultation</a>
-          <a class="btn btn-white" data-loc="cta" href="/get-started/">Get started</a>
+        <div class="pick-card" data-reveal>
+          <h3>How many transactions a month?</h3>
+          <p class="sub">Tap your range. A few quick taps and we come back with your package.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-tx="Up to 50"><span>Up to 50<small>Start Up</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="chip" data-tx="51 to 150"><span>51 to 150<small>Growth</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="chip" data-tx="151 to 350"><span>151 to 350<small>Elite</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="chip" data-tx="351 to 500"><span>351 to 500<small>Premium</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="chip" data-tx="501 or more"><span>501 or more<small>Enterprise</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="chip" data-tx="Not sure yet"><span>Not sure yet<small>We will help you work it out</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <p class="note">Your details go straight to our accounting team. <a href="/privacy.html">Privacy policy</a></p>
         </div>
       </div>
-      <div class="related">
+      
+<div class="related">
         <a href="/company-formation/">Company Formation</a>
         <a href="/pro/">PRO Support</a>
         <a href="/guides/how-to-set-up-a-company-in-dubai/">How to set up a company in Dubai</a>
@@ -890,6 +940,19 @@ html{scroll-padding-top:96px}
   <a class="btn btn-orange" data-loc="sticky" href="https://beaconuae.zohobookings.com/#/ceo-online-meeting" target="_blank" rel="noopener">Book consultation</a>
   <a class="btn btn-white" data-loc="sticky" href="https://wa.me/971547775023?text=Hello%20BEACON%2C%20I%27d%20like%20to%20know%20more%20about%20your%20accounting%20services." target="_blank" rel="noopener">WhatsApp</a>
 </div>
+<script>
+window.BEACON_GS = {
+  button: "Get my package", from: "BEACON website (accounting)", loc: "accounting-popup", afterPreset: 1,
+  subject: function (a) { return "New BEACON accounting lead: " + a.name + " (" + a.transactions + ")"; },
+  steps: [
+    { id: "transactions", q: "How many transactions a month?", type: "choice", opts: ["Up to 50", "51 to 150", "151 to 350", "351 to 500", "501 or more", "Not sure yet"] },
+    { id: "need", q: "What do you need from us?", type: "choice", opts: ["Bookkeeping and accounting", "Corporate tax filing", "Both", "Not sure yet"] },
+    { id: "name", q: "What should we call you?", type: "name" },
+    { id: "phone", q: "Which number is best to reach you on?", type: "phone" },
+    { id: "email", q: "What is your email?", type: "email" }
+  ]
+};
+</script>
 <script id="beacon-accounting-js">
 (function(){
   var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -929,7 +992,7 @@ html{scroll-padding-top:96px}
     pk.forEach(function(c, k){ c.classList.toggle("is-fit", k === i); });
   }
   if (tx) { tx.addEventListener("input", setFit); setFit(); }
-  var nums = [].slice.call(document.querySelectorAll(".pkg .num"));
+  var nums = [].slice.call(document.querySelectorAll(".pkg .amt-n"));
   function setBill(b){
     bill = b;
     [].forEach.call(document.querySelectorAll("[data-bill]"), function(btn){ btn.setAttribute("aria-pressed", String(btn.getAttribute("data-bill") === b)); });
@@ -1008,19 +1071,33 @@ html{scroll-padding-top:96px}
       c.addEventListener("mouseleave", function(){ rx(0); ry(0); });
     });
   }
+  /* section backgrounds: floating accounting icons, decorative only */
+  var ICONS = [
+    '<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><rect x="7" y="5" width="10" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
+    '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
+    '<svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="14" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M19 5L5 19"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4M9 14l2 2 4-4"/></svg>',
+    '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+  ];
+  [].forEach.call(document.querySelectorAll(".acc-sec"), function(sec, n){
+    var d = document.createElement("div"); d.className = "fx"; d.setAttribute("aria-hidden", "true");
+    d.innerHTML = [0, 1, 2, 3, 4].map(function(k){ return "<i>" + ICONS[(n * 2 + k * 3) % ICONS.length] + "</i>"; }).join("");
+    sec.insertBefore(d, sec.firstChild);
+  });
+  /* tap a transactions range -> the same click-through popup as the homepage, starting after that answer */
+  [].forEach.call(document.querySelectorAll(".chip"), function(c){
+    c.addEventListener("click", function(){
+      if (window.BeaconGetStarted) window.BeaconGetStarted.open(c, "accounting-chips", { transactions: c.getAttribute("data-tx") });
+      else location.href = "/get-started/";
+    });
+  });
   /* cursor spotlight on cards (React Bits "Spotlight Card" idea) */
   if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    [].forEach.call(document.querySelectorAll(".suite li,.pkg,.member,.visit-card,.tx-card,.finder"), function(c){
+    [].forEach.call(document.querySelectorAll(".suite li,.pkg,.member,.visit-card,.tx-card,.finder,.pick-card"), function(c){
       c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(); c.style.setProperty("--mx", (e.clientX - r.left) + "px"); c.style.setProperty("--my", (e.clientY - r.top) + "px"); });
       c.addEventListener("pointerleave", function(){ c.style.removeProperty("--mx"); c.style.removeProperty("--my"); });
-    });
-    /* buttons lean toward the cursor (React Bits "Magnet" idea) */
-    [].forEach.call(document.querySelectorAll(".acc-hero-actions .btn,.acc-cta-row .btn,.cta .btns .btn"), function(b){
-      var qx = g.quickTo(b, "x", { duration: .5, ease: "power3.out" }), qy = g.quickTo(b, "y", { duration: .5, ease: "power3.out" });
-      window.addEventListener("pointermove", function(e){
-        var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        if (Math.abs(dx) < r.width / 2 + 60 && Math.abs(dy) < r.height / 2 + 60) { qx(dx * .22); qy(dy * .3); } else { qx(0); qy(0); }
-      }, { passive: true });
     });
   }
 })();
@@ -1102,6 +1179,6 @@ html{scroll-padding-top:96px}
 })();
 </script>
 <script src="/assets/consent.js?v=1" defer></script>
-<script src="/assets/getstarted.js?v=7" defer></script>
+<script src="/assets/getstarted.js?v=8" defer></script>
 </body>
 </html>
