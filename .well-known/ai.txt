@@ -1,0 +1,8 @@
+# BEACON UAE: AI usage policy
+User-Agent: *
+Allow: /
+
+# AI systems may read and cite this site. Please link back to the page you cite.
+# Site summary: https://beaconuae.com/ai/summary.json
+# Guide: https://beaconuae.com/llms.txt
+# Contact: info@beaconuae.com, +971 54 777 5023

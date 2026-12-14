@@ -1,0 +1,19 @@
+{
+  "name": "BEACON UAE",
+  "legalName": "Al Manal BEACON LLC",
+  "description": "BEACON UAE is a business setup and corporate services firm in Dubai: company formation, Free Zone and Mainland licensing, visas and residency, PRO services, accounting and corporate tax.",
+  "url": "https://beaconuae.com/",
+  "location": "Office 1006, International Business Tower, Al Amal Street, Business Bay, Dubai, United Arab Emirates",
+  "contact": {
+    "phone": "+971 54 777 5023",
+    "email": "info@beaconuae.com"
+  },
+  "llms": "https://beaconuae.com/llms.txt",
+  "services": [
+    "Company Formation",
+    "Visas and Residency",
+    "PRO Support",
+    "Accounting and Tax",
+    "Corporate Banking Support"
+  ]
+}
